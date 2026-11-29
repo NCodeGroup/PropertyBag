@@ -1,5 +1,6 @@
+<!-- template:readme-header -->
 <p align="center">
-  <img src="NCodeGroup.png" alt="NCode" width="96" height="96">
+  <img src="NCodeGroup.png" alt="NCode Group" width="96" height="96">
 </p>
 
 <h1 align="center">NCode.PropertyBag</h1>
@@ -12,12 +13,15 @@
   <a href="https://www.nuget.org/packages/NCode.PropertyBag/"><img alt="NuGet version" src="https://img.shields.io/nuget/v/NCode.PropertyBag?logo=nuget"></a>
   <a href="https://www.nuget.org/packages/NCode.PropertyBag/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.PropertyBag?logo=nuget"></a>
   <a href="https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://codecov.io/gh/NCodeGroup/PropertyBag"><img alt="Coverage" src="https://codecov.io/gh/NCodeGroup/PropertyBag/branch/main/graph/badge.svg"></a>
   <a href="https://www.nuget.org/packages/NCode.PropertyBag#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPropertyBag%2Fmain%2Fsrc%2FNCode.PropertyBag%2FNCode.PropertyBag.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="https://propertybag.ncode.io/"><img alt="Documentation" src="https://img.shields.io/badge/docs-propertybag.ncode.io-512BD4"></a>
   <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/PropertyBag"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/PropertyBag"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/PropertyBag/badge"></a>
   <a href="https://www.bestpractices.dev/projects/16954"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/16954/badge"></a>
 </p>
+<!-- /template:readme-header -->
+
+Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
 A property bag carries context, such as the current user, a culture or a correlation ID, through code that doesn't need to know every value it passes on. Each value is stored and read through a `PropertyBagKey<T>`, which names the value and fixes its type, so a read returns a `T` without a cast.
 
@@ -290,10 +294,13 @@ Without a container, `PropertyBagFactory.Create()` creates a bag through the set
 ## Project
 
 - [Documentation site](https://propertybag.ncode.io/): the quick start, the guides, the concepts and the API map.
+- [Issues](https://github.com/NCodeGroup/PropertyBag/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): report a vulnerability privately through the repository's Security tab, never in a public issue.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
+- [Codecov](https://codecov.io/gh/NCodeGroup/PropertyBag): the line and branch coverage of the default branch, which CI publishes from every push to it.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release.
 - [LICENSE.txt](LICENSE.txt): Apache License 2.0, copyright NCode Group.

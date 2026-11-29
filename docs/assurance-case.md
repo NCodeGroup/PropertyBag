@@ -166,10 +166,12 @@ privilege and open design."
   [#39](https://github.com/NCodeGroup/PropertyBag/pull/39)) added `Dispose_FromScopeMethod_CalledTwice_RestoresOnce`
   and `Scope_WhenKeyHeldNull_RestoresNull` and turned the nested-scope test into `NestedScopes_RestoreInReverseOrder`,
   in `tests/NCode.PropertyBag.Tests/DefaultPropertyBagScopeTests.cs`; each fails without the fix.
-- **Static analysis:** with CodeQL's default setup configured and analyzing at least one language, the repository
-  ruleset blocks a pull request that adds a CodeQL alert at warning level or above, or a security alert of any severity
+- **Static analysis:** with `.github/workflows/codeql.yml`, which runs CodeQL on every pull request, a fork's too, or
+  else CodeQL's default setup configured and analyzing at least one language, the repository ruleset blocks a pull
+  request that adds a CodeQL alert at warning level or above, or a security alert of any severity
   ([ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md),
-  [ADR-0030](decisions/project-template/0030-the-code-scanning-rule-is-added-only-where-codeql-analyzes-a-language.md)).
+  [ADR-0030](decisions/project-template/0030-the-code-scanning-rule-is-added-only-where-codeql-analyzes-a-language.md),
+  [ADR-0044](decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md)).
 - **Dismissed alerts:** CodeQL alerts #4 and #5 (`actions/untrusted-checkout/high` and
   `actions/untrusted-checkout-toctou/high`, `code-review.yml` lines 58 to 66 when raised) flagged a step that checked
   the pull request's head out into `pr/` in a `pull_request_target` and `issue_comment` workflow; that step was removed
