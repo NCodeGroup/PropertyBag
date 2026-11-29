@@ -39,8 +39,9 @@ opens an issue whose link opens its pull request, which a maintainer merges once
 
 The repository, its issues, decision records, build, release automation and documentation are all in the
 GitHub organization that owns it, so anyone given access can carry
-on with no knowledge held elsewhere. The organization's owners can administer every repository it holds, so they can step in
-when the repository's maintainers can't. nuget.org publishing uses trusted publishing, with no stored API key to hand over.
+on with no knowledge held elsewhere. The organization's owners can administer every repository it holds, so they can
+step in when the repository's maintainers can't. nuget.org publishing uses trusted publishing, with no stored API key
+to hand over.
 
 [//]: # "Maintainers: name the owners, and keep the list current."
 
