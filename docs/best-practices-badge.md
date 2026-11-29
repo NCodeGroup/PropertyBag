@@ -38,7 +38,7 @@ The criteria that need a document, at every level, point to these:
 | `dynamic_analysis_enable_assertions`, `input_validation`, `regression_tests_added50`, `security_review` | [assurance-case.md](assurance-case.md): Evidence, Input Validation and Security Reviews |
 | `build_repeatable`, `build_reproducible` | The `reproducible-build` job of `.github/workflows/ci.yml`, `.github/workflows/reproducible-build.yml`, [ADR-1010](decisions/1010-package-builds-are-reproducible-and-ci-compares-rebuilds-entry-by-entry.md) and [ADR-1012](decisions/1012-the-template-ci-job-builds-each-commit-twice-and-the-project-workflow-rebuilds-releases.md) |
 | `internationalization` | [architecture.md](architecture.md#components): the packages show people no text |
-| `small_tasks` | Open issues labeled [`good first issue`](https://github.com/NCodeGroup/PropertyBag/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), which [CONTRIBUTING.md](../CONTRIBUTING.md) names; when none is open, file one real small task with the label before answering Met |
+| `small_tasks` | Open issues labeled [`good first issue`](https://github.com/NCodeGroup/PropertyBag/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), which [CONTRIBUTING.md](../CONTRIBUTING.md) names as the issues on which a maintainer asks for a pull request, so the project answers Met although it is `curated`, where [best-practices-criteria.md](best-practices-criteria.md) answers Unmet for a `curated` project that labels none; when none is open, file one real small task with the label before answering Met |
 
 ## Where It Stands
 
