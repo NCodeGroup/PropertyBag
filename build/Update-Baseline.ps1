@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Marcin Polewski
+# SPDX-License-Identifier: MIT
+
 <#
 .SYNOPSIS
     Raises PackageValidationBaselineVersion to a released version once nuget.org lists it, the template's ADR-0150.
@@ -50,7 +53,7 @@ function Test-Bom([string]$Path) {
     $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
 }
 
-if ($Version -notmatch '^v?(\d+\.\d+\.\d+)$') {
+if ($Version -notmatch '^v?([0-9]+\.[0-9]+\.[0-9]+)\z') {
     throw "'$Version' isn't a stable version such as 1.4.0 or v1.4.0: a prerelease is never a baseline."
 }
 $target = $Matches[1]
@@ -64,7 +67,7 @@ $candidates = @(
                 Relative = [IO.Path]::GetRelativePath($Root, $_.FullName)
             }
         } |
-        Where-Object { $_.Relative -notmatch '(^|[\\/])(bin|obj|node_modules|artifacts|\.git)[\\/]' } |
+        Where-Object { $_.Relative -notmatch '(^|[\\/])(bin|obj|node_modules|artifacts|\.git|\.claude)[\\/]' } |
         Sort-Object -Property Relative
 )
 
@@ -203,7 +206,7 @@ if (Test-Path -LiteralPath $changelogPath -PathType Leaf) {
     $original = [IO.File]::ReadAllText($changelogPath)
     $crlf = $original.Contains("`r`n")
     $text = $original.Replace("`r`n", "`n")
-    if ($text -match '(?m)^## \[Unreleased\][ \t]*$' -and $text -match '(?m)^## \[\d+\.\d+\.\d+[^\]]*\] - ') {
+    if ($text -match '(?m)^## \[Unreleased\][ \t]*$' -and $text -match '(?m)^## \[[0-9]+\.[0-9]+\.[0-9]+[^\]]*\] - ') {
         $entry = "- Package validation compares each package with the published $target package."
         $unreleased = [regex]::Match($text, '(?s)## \[Unreleased\]\n(.*?)(?=\n## \[|\n\[unreleased\]:)')
         if ($unreleased.Success) {

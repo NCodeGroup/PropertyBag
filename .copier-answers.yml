@@ -1,19 +1,24 @@
 # Written by Copier; never edit by hand. Change an answer with .template\Update-Project.ps1 -Data.
-_commit: v0.112.2
+_commit: v0.145.0
 _src_path: https://github.com/NCodeGroup/project-template.git
 author_name: NCode Group
 best_practices_project: '16954'
 build_command: dotnet build
 code_review: true
 conduct_contact: ''
+contributions: curated
 coverage_gate: false
 csharp_format: false
-git_host: github
+docs_url: https://propertybag.ncode.io/
 license: Apache-2.0
+main_project: src/NCode.PropertyBag/NCode.PropertyBag.csproj
 nuget_package: true
 package_icon: NCodeGroup.png
-project_description: ''
+project_description: 'Strongly typed property bags for .NET: store and read values
+    by type-safe keys, override a value for a scope, clone a bag, and create bags
+    through dependency injection.'
 project_name: NCode.PropertyBag
+repository: NCodeGroup/PropertyBag
 stack: dotnet
 test_command: dotnet test
 uses_node: false
