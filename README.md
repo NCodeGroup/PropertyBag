@@ -307,4 +307,3 @@ Without a container, `PropertyBagFactory.Create()` creates a bag through the set
 <!-- /template:readme-project -->
 
 - [Codecov](https://codecov.io/gh/NCodeGroup/PropertyBag): the line and branch coverage of the default branch, which CI publishes from every push to it.
-- [CHANGELOG.md](CHANGELOG.md): what changed in each release.
