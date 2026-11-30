@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Changed
 
 - Package validation compares each package with the published 2.1.3 package.
+- NCode Review v1.7.0 reviews this repository's pull requests: it reviews a pull request from a fork once it is ready and never approves it, and reviews Dependabot's when it opens and after each push Dependabot makes and approves a clean one, so the NCode Review pin bump merges with no maintainer's approval; `.github/workflows/code-review.yml` takes project-template v0.153.0's, and `CONTRIBUTING.md`, `GOVERNANCE.md` and `AGENTS.md` say so ([#82](https://github.com/NCodeGroup/PropertyBag/issues/82), [project-template ADR-0041](docs/decisions/project-template/0041-ncode-review-reviews-and-approves-dependabots-pull-requests.md), [project-template ADR-0043](docs/decisions/project-template/0043-ncode-review-reviews-a-forks-ready-pull-request-and-never-approves-it.md)).
 
 ## [2.1.3] - 2026-11-30
 
