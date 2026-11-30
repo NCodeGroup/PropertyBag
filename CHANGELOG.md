@@ -6,12 +6,17 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-11-30
+
 ### Changed
 
 - Package validation compares each package with the published 2.1.2 package.
 - Updated the project from project-template v0.111.3 to v0.112.2 (the Scorecard workflow, which runs Scorecard v5.7.0 and scores immutable releases, the `/best-practices` command, decision records [project-template ADR-0020](docs/decisions/project-template/0020-github-projects-are-scored-by-openssf-scorecard.md), [project-template ADR-0028](docs/decisions/project-template/0028-github-releases-are-immutable-and-their-tags-signed.md) and [project-template ADR-0139](docs/decisions/project-template/0139-releases-carry-build-provenance.md), and the template's update scripts), and the OpenSSF Best Practices pages cite the statements of `CONTRIBUTING.md` they rely on instead of its item numbers; the update changes no behavior of the library.
 - Updated the project from project-template v0.112.2 to v0.145.0, which records its contribution policy, `curated`: issues and discussion are welcome, and code is by invitation while the design settles, as `README.md` and `CONTRIBUTING.md` say, and `docs/replies.md` holds the replies the maintainers post to people outside the project. The update also brings the CodeQL workflow, CI's .NET support and README layout checks, the README header the template renders and the template's commands and decision records; it changes no behavior of the library ([#80](https://github.com/NCodeGroup/PropertyBag/issues/80), [project-template ADR-0052](docs/decisions/project-template/0052-each-repository-states-its-contribution-policy-and-the-baseline-enforces-it.md)).
 - `CONTRIBUTING.md` says issues aren't assigned, so none is claimed, and an issue labeled `help wanted` is a maintainer's request for a pull request ([#80](https://github.com/NCodeGroup/PropertyBag/issues/80)).
+- Updated the project from project-template v0.145.0 to v0.153.0, which brings a dev container ([project-template ADR-0062](docs/decisions/project-template/0062-a-projects-dev-container-is-set-up-as-copilots-runner-is.md)), the merge gate and dependency review workflows and CI's Markdown link check ([project-template ADR-0064](docs/decisions/project-template/0064-the-merge-gate-keeps-defects-off-the-default-branch-and-is-held-to-that-all-the-time.md)), a README layout check that fails on a gap, and the template's commands and decision records; it changes no behavior of the library.
+- Each package's readme opens with the header the project template renders, the package id with its CI, target framework, documentation and license badges, and keeps its coverage badge below it; `README.md`'s `## Project` list opens with the template's list block ([project-template ADR-0061](docs/decisions/project-template/0061-a-librarys-package-readmes-and-project-list-are-template-owned-blocks.md)).
+- The `nuget` environment takes release tags only and has no required reviewers, so a merged release publishes its packages with no approval after the merge: `GOVERNANCE.md`, `SECURITY.md`, `AGENTS.md`, `docs/architecture.md`, `docs/assurance-case.md` and `publish.yml`'s header say so ([project-template ADR-0135](docs/decisions/project-template/0135-packages-are-published-from-a-github-release-through-trusted-publishing.md)).
 
 ## [2.1.2] - 2026-11-22
 
@@ -164,7 +169,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - `NCode.PropertyBag`: `DefaultPropertyBag`, with lazy storage, scoped values and cloning, `DefaultPropertyBagScope`, the factories `IPropertyBagFactory`, `DefaultPropertyBagFactory` and `PropertyBagFactory`, and `AddPropertyBag()` for `Microsoft.Extensions.DependencyInjection`.
 - Both packages target .NET 10.0.
 
-[unreleased]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.2...HEAD
+[unreleased]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/NCodeGroup/PropertyBag/compare/v2.0.2...v2.1.0

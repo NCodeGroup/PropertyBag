@@ -193,7 +193,7 @@ privilege and open design."
   `.github/workflows/publish.yml` builds and packs them from the tagged commit of a published GitHub release, whose tag
   must match `version.json` and name a commit `main` holds
   ([ADR-0138](decisions/project-template/0138-package-versions-come-from-version-json-through-nerdbank-gitversioning.md));
-  its `publish` job, which runs in the protected `nuget` environment after a maintainer approves, pushes them to
+  its `publish` job, which runs in the `nuget` environment, which takes release tags only, pushes them to
   nuget.org through trusted publishing with no stored key, and its `provenance` job signs a build-provenance
   attestation for them and attaches it to the release
   ([ADR-0139](decisions/project-template/0139-releases-carry-build-provenance.md)); nuget.org signs each package it

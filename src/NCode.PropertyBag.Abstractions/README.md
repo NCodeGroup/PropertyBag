@@ -1,6 +1,10 @@
+<!-- template:package-header -->
 # NCode.PropertyBag.Abstractions
 
-[![CI](https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml?query=branch%3Amain) [![Coverage](https://codecov.io/gh/NCodeGroup/PropertyBag/branch/main/graph/badge.svg)](https://codecov.io/gh/NCodeGroup/PropertyBag) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPropertyBag%2Fmain%2Fsrc%2FNCode.PropertyBag.Abstractions%2FNCode.PropertyBag.Abstractions.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.PropertyBag.Abstractions#supportedframeworks-body-tab) [![License](https://img.shields.io/github/license/NCodeGroup/PropertyBag)](https://github.com/NCodeGroup/PropertyBag/blob/main/LICENSE.txt)
+[![CI](https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/PropertyBag/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FPropertyBag%2Fmain%2Fsrc%2FNCode.PropertyBag.Abstractions%2FNCode.PropertyBag.Abstractions.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.PropertyBag.Abstractions#supportedframeworks-body-tab) [![Documentation](https://img.shields.io/badge/docs-propertybag.ncode.io-512BD4)](https://propertybag.ncode.io/) [![License](https://img.shields.io/github/license/NCodeGroup/PropertyBag)](https://github.com/NCodeGroup/PropertyBag/blob/main/LICENSE.txt)
+<!-- /template:package-header -->
+
+[![Coverage](https://codecov.io/gh/NCodeGroup/PropertyBag/branch/main/graph/badge.svg)](https://codecov.io/gh/NCodeGroup/PropertyBag)
 
 The interfaces and strongly typed keys of NCode.PropertyBag: `IPropertyBag`, `IReadOnlyPropertyBag`, `IPropertyBagScope`, `PropertyBagKey<T>` and the extensions that name a key after its variable. Reference this package from a library that accepts or reads a property bag; the application references [NCode.PropertyBag](https://www.nuget.org/packages/NCode.PropertyBag/), which creates them.
 
