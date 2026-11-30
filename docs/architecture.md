@@ -106,7 +106,8 @@ and the workflows through GitHub's code scanning default setup. Merging a releas
 makes `tag-release.yml` run `ci.yml` again on the merged commit and, once it passes, tag that commit, signed with
 gitsign, and publish the GitHub release, then start `publish.yml`
 ([ADR-0016](decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md)). `publish.yml` tests
-and packs the tagged commit and pushes to nuget.org through trusted publishing after a maintainer approves. It then
+and packs the tagged commit and pushes to nuget.org through trusted publishing from the `nuget` environment, which
+takes release tags only. It then
 calls `release-provenance.yml`, which attests the packages and attaches them, a signed provenance file and an SBOM to
 the release
 ([ADR-0139](decisions/project-template/0139-releases-carry-build-provenance.md)), and for a stable version
