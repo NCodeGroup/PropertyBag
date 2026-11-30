@@ -107,9 +107,8 @@ makes `tag-release.yml` run `ci.yml` again on the merged commit and, once it pas
 gitsign, and publish the GitHub release, then start `publish.yml`
 ([ADR-0016](decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md)). `publish.yml` tests
 and packs the tagged commit and pushes to nuget.org through trusted publishing from the `nuget` environment, which
-takes release tags only. It then
-calls `release-provenance.yml`, which attests the packages and attaches them, a signed provenance file and an SBOM to
-the release
+takes release tags only. It then calls `release-provenance.yml`, which attests the packages and attaches them, a signed
+provenance file and an SBOM to the release
 ([ADR-0139](decisions/project-template/0139-releases-carry-build-provenance.md)), and for a stable version
 `raise-baseline.yml`, which pushes the branch that raises the package validation baseline and opens an issue whose link opens its pull request
 ([ADR-0036](decisions/project-template/0036-a-required-approval-is-met-by-ncode-reviews-approver-app.md),
