@@ -4,6 +4,6 @@
   <Import Project="$(MSBuildThisFileDirectory)build/ProjectTemplate.props" />
 
   <PropertyGroup>
-    <PackageValidationBaselineVersion>2.1.2</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>2.1.3</PackageValidationBaselineVersion>
   </PropertyGroup>
 </Project>
