@@ -32,7 +32,8 @@ offers. Every document in `docs/` has a line here.
   `build/Assert-ApiMap.ps1` checks the API map against both `PublicAPI.Shipped.txt` files.
   `build/site.ps1` builds, layout-checks and serves the site locally, with the toolchain cloned beside the main
   checkout; `build/Test-Site.ps1` tests it offline, and the gate runs that test.
-- [api-compatibility.md](api-compatibility.md): how the public API of the published packages evolves and is checked, and how the package validation baseline is kept.
+- [api-compatibility.md](api-compatibility.md): how the public API of the published packages evolves and is checked,
+  and how the package validation baseline is kept.
 
 ## Rules
 
