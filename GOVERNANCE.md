@@ -30,7 +30,8 @@ Everyone with write access submits only work they have the right to submit under
 
 Versions follow Semantic Versioning. A release is tagged and published when its pull request merges, which
 sets `version.json` to the release's version, and its packages reach nuget.org from a release tag whose commit the
-default branch holds, through the `nuget` environment, which takes release tags only and waits for no approval.
+default branch or a protected release line holds, through the `nuget` environment, which takes release tags only
+and waits for no approval.
 `.github/workflows/publish.yml` then attaches the packages, a signed build-provenance file and an
 SBOM to the release, and for a stable version pushes the branch that raises the package validation baseline and
 opens an issue whose link opens its pull request, which a maintainer merges once CI passes.

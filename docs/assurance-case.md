@@ -191,8 +191,9 @@ privilege and open design."
 - **Release integrity:** packages are deterministic and source-linked
   ([ADR-0130](decisions/project-template/0130-source-link-and-symbol-packages.md)). The `pack` job of
   `.github/workflows/publish.yml` builds and packs them from the tagged commit of a published GitHub release, whose tag
-  must match `version.json` and name a commit `main` holds
-  ([ADR-0138](decisions/project-template/0138-package-versions-come-from-version-json-through-nerdbank-gitversioning.md));
+  must match `version.json` and name a commit `main` or a protected release line holds
+  ([ADR-0138](decisions/project-template/0138-package-versions-come-from-version-json-through-nerdbank-gitversioning.md),
+  [ADR-0074](decisions/project-template/0074-images-publish-from-protected-release-lines-and-only-where-releases-publish-and-their-check-caches-layers.md));
   its `publish` job, which runs in the `nuget` environment, which takes release tags only, pushes them to
   nuget.org through trusted publishing with no stored key, and its `provenance` job signs a build-provenance
   attestation for them and attaches it to the release
