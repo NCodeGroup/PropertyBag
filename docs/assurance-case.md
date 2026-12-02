@@ -194,12 +194,10 @@ privilege and open design."
   must match `version.json` and name a commit `main` or a protected release line holds
   ([ADR-0138](decisions/project-template/0138-package-versions-come-from-version-json-through-nerdbank-gitversioning.md),
   [ADR-0074](decisions/project-template/0074-images-publish-from-protected-release-lines-and-only-where-releases-publish-and-their-check-caches-layers.md));
-  its `publish` job, which runs in the `nuget` environment, which takes release tags only, pushes them to
-  nuget.org through trusted publishing with no stored key, and its `provenance` job signs a build-provenance
-  attestation for them and attaches it to the release
-  ([ADR-0139](decisions/project-template/0139-releases-carry-build-provenance.md)); nuget.org signs each package it
-  accepts.
-  [SECURITY.md](../SECURITY.md#verify-a-package) says how to verify a package.
+  its `publish` job, which runs in the `nuget` environment, which takes release tags only, pushes them to nuget.org
+  through trusted publishing with no stored key, and its `provenance` job signs a build-provenance attestation for them
+  and attaches it to the release ([ADR-0139](decisions/project-template/0139-releases-carry-build-provenance.md));
+  nuget.org signs each package it accepts. [SECURITY.md](../SECURITY.md#verify-a-package) says how to verify a package.
 - **Reproducible builds:** the `reproducible-build` job of `.github/workflows/ci.yml` packs every pull request and push
   to `main` twice with `.template/Test-ReproducibleBuild.ps1`, and every Monday `.github/workflows/reproducible-build.yml`
   rebuilds the newest release's tag and compares the packages with the ones attached to its GitHub release with
