@@ -1,0 +1,3 @@
+### Changed
+
+- Updated the project from project-template v0.162.0 to v0.165.0, which keeps each change's changelog entries in a file of its own in `changelog.d/`, as `CONTRIBUTING.md` says, so changes made at the same time don't conflict on `CHANGELOG.md` ([project-template ADR-0081](docs/decisions/project-template/0081-changelog-entries-are-a-file-per-plan-and-the-merge-settles-the-version.md)), whose CodeQL workflow skips its jobs in a merge queue, where the push run analyzes the same merge commit ([project-template ADR-0084](docs/decisions/project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md)), and whose release workflow fails, naming the exit code, when it can't look up the commit to tag; it changes no behavior of the library.
