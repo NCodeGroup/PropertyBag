@@ -1,0 +1,3 @@
+### Changed
+
+- Updated the project from project-template v0.166.0 to v0.167.1, whose `/run-epic` asks once whether to run one pass or run on autopilot ([project-template ADR-0088](docs/decisions/project-template/0088-the-epic-runner-asks-once-whether-to-run-one-pass-or-run-on-autopilot.md)), and whose `/ship-plan`, `/run-issues` and `/run-feedback` land a pull request that a renumber or merge step merged the default branch into with a merge commit, else a squash, never by rebasing ([project-template ADR-0089](docs/decisions/project-template/0089-a-pull-request-holding-a-merge-of-the-default-branch-never-lands-by-rebasing.md)); it changes no behavior of the library.
