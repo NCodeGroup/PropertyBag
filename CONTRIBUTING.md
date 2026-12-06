@@ -8,9 +8,9 @@ Issues labeled [`help wanted`](https://github.com/NCodeGroup/PropertyBag/issues?
 
 ## Prerequisites
 
-A GitHub Codespace or a dev container already has Git, PowerShell 7 and the .NET SDK and runtimes below: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs them when it is created.
+A GitHub Codespace or a dev container already has Git, PowerShell 7.6 or later and the .NET SDK and runtimes below: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs them when it is created.
 
-- Git, and PowerShell 7.6 or later (`pwsh`): every command here runs from the repository root in PowerShell 7.
+- Git, and PowerShell 7.6 or later (`pwsh`): every command here runs from the repository root in PowerShell 7.6 or later.
 - The .NET SDK that [global.json](global.json) selects, and the runtime of each older .NET a test project targets, which `./build/Get-TestRuntimes.ps1` names. `./build/Install-Dotnet.ps1` installs both beside the .NET that runs `dotnet`, or into the folder `-InstallDir` names; run it as an administrator, or with `sudo`, when .NET is installed system-wide.
 - For the documentation site only: [NCodeGroup/docs](https://github.com/NCodeGroup/docs) cloned into a folder named `docs` beside the main checkout and set up as its README says, and Node.js on `PATH`, at the version its `.node-version` names.
 - On Windows, `git config --global core.longpaths true`, once: a plan's worktree under `.claude/worktrees/` can pass Windows' 260-character path limit.
@@ -36,7 +36,7 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 | Only the tests a filter matches | `./build/gate.ps1 -Fast -Filter 'FullyQualifiedName~OrderStore'` |
 | Code coverage: lists every line no test runs, and fails below 98% line or branch coverage, as CI does; `-ReportDirectory artifacts/coverage` also keeps the Cobertura report | `./build/Test-Coverage.ps1` |
 
-The gate checks the sample keys, that the READMEs' C# samples match the tests they are copied from, that the API map covers the public API, and that every example in the XML documentation compiles, and tests the site script and the package comparison offline, then runs the Definition of Done, `./build/dod.ps1`, which checks the decision index, builds in Release with warnings as errors, runs the tests, packs, checks the formatting with CSharpier, validates each package against the last release and ends with `Definition of Done: PASSED`. CI runs `./build/gate.ps1` and `./build/Test-Coverage.ps1` on every pull request. Every C# file starts with the two lines `// Copyright © NCode Group` and `// SPDX-License-Identifier: Apache-2.0`.
+The gate checks the sample keys, that the READMEs' C# samples match the tests they are copied from, that the API map covers the public API, and that every example in the XML documentation compiles, and tests the site script and the package comparison offline, then runs the Definition of Done, `./build/dod.ps1`, which checks the decision index, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, builds in Release with warnings as errors, runs the tests, packs, checks the formatting with CSharpier, validates each package against the last release and ends with `Definition of Done: PASSED`. CI runs `./build/gate.ps1` and `./build/Test-Coverage.ps1` on every pull request. Every C# file starts with the two lines `// Copyright © NCode Group` and `// SPDX-License-Identifier: Apache-2.0`.
 
 ## Make a Change
 
