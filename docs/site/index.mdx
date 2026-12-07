@@ -1,7 +1,6 @@
 ---
 title: NCode.PropertyBag
 description: "A strongly typed property bag for .NET: values stored and read by typed keys, scoped values that restore the previous one, clones and dependency injection."
-tableOfContents: false
 hero:
   title: Typed values, carried by key.
   tagline: A property bag for .NET whose keys carry the type of their value. Store a value, read it back without a cast, override it for a scope and get the previous value back when the scope ends.
@@ -15,41 +14,46 @@ hero:
       variant: secondary
 ---
 
-import { CardGrid, LinkCard } from '@ncodegroup/docs/components';
+import { Badges, CardGrid, LinkCard, Situations } from '@ncodegroup/docs/components';
 
-## Install
+## Start here
 
-```sh
-dotnet add package NCode.PropertyBag
-```
-
-Code that only passes or reads bags can reference `NCode.PropertyBag.Abstractions` alone. Both packages are licensed under Apache-2.0, and nuget.org lists their target frameworks on the [Frameworks tab](https://www.nuget.org/packages/NCode.PropertyBag#supportedframeworks-body-tab).
+<CardGrid>
+  <LinkCard title="Quick start" description="Install the package, define a key, store a value and read it back." href="/start/quick-start/" />
+  <LinkCard title="Find your situation" description="Each guide answers one situation." href="/#find-your-situation" />
+  <LinkCard title="API map" description="Every public type and member, with its signature and the page that explains it." href="/reference/api-map/" />
+</CardGrid>
 
 ## At a glance
 
 A key names a value and fixes its type, so the bag hands the value back without a cast.
 
-```cs snippet=DefineKeys
-```
-
 ```cs snippet=BasicUsage
 ```
 
-A key is a type and a name, and `TryGetValue` returns `false` for a key the bag does not hold, never an exception.
+## Find your situation
 
-## Where to go next
+<Situations>
 
-<CardGrid>
-  <LinkCard title="Quick start" description="Install the package, define a key, store a value and read it back." href="/start/quick-start/" />
-  <LinkCard title="Define keys" description="Declare typed keys once and share them." href="/guides/define-keys/" />
-  <LinkCard title="Store and read values" description="Set, read and remove values, and what a missing key or a stored null returns." href="/guides/store-and-read-values/" />
-  <LinkCard title="Scope a value" description="Override a value for a block of code and get the previous one back." href="/guides/scope-a-value/" />
-  <LinkCard title="Infer key names" description="Name a key after the variable you pass." href="/guides/infer-key-names/" />
-  <LinkCard title="Share a bag" description="Pass a read-only view or clone a bag." href="/guides/share-a-bag/" />
-  <LinkCard title="Layer a child bag" description="Read through to a parent bag and keep your own writes and hidden keys." href="/guides/layer-bags/" />
-  <LinkCard title="Share across threads" description="Write, add once and list a bag from several threads at once." href="/guides/share-across-threads/" />
-  <LinkCard title="Dependency injection" description="Register the bag factory and create bags from it." href="/guides/dependency-injection/" />
-  <LinkCard title="Key identity" description="When two keys are the same key." href="/concepts/key-identity/" />
-  <LinkCard title="How the default bag works" description="What the default implementation stores, copies and restores." href="/concepts/how-the-default-bag-works/" />
-  <LinkCard title="API map" description="Every public type and member, with its signature and the page that explains it." href="/reference/api-map/" />
-</CardGrid>
+- **I keep values in a bag, and I need to…**
+  - [declare typed keys once and share them](/guides/define-keys/)
+  - [set, read and remove values, and know what a missing key or a stored null returns](/guides/store-and-read-values/)
+  - [override a value for a block of code and get the previous one back](/guides/scope-a-value/)
+  - [name a key after the variable I pass](/guides/infer-key-names/)
+- **I hand a bag to other code, and I need to…**
+  - [pass a read-only view or clone a bag](/guides/share-a-bag/)
+  - [read through to a parent bag and keep my own writes and hidden keys](/guides/layer-bags/)
+  - [write, add once and list a bag from several threads at once](/guides/share-across-threads/)
+  - [register the bag factory and create bags from it](/guides/dependency-injection/)
+- **I want to know how the bag behaves, and I need to…**
+  - [know when two keys are the same key](/concepts/key-identity/)
+  - [know what the default implementation stores, copies and restores](/concepts/how-the-default-bag-works/)
+
+</Situations>
+
+## In the package
+
+<Badges />
+
+- Code that only passes or reads bags can reference `NCode.PropertyBag.Abstractions` alone.
+- Both packages are licensed under Apache-2.0, and nuget.org lists their target frameworks on the [Frameworks tab](https://www.nuget.org/packages/NCode.PropertyBag#supportedframeworks-body-tab).
