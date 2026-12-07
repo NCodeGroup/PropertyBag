@@ -57,8 +57,9 @@ jobs:
       - name: Check the README layout
         run: ./.template/Test-Readme.ps1
       # The gate checks the sample keys, that the READMEs' samples match the tests (ADR-1003), the API map and the site
-      # launcher (ADR-1006, ADR-1016), then runs the Definition of Done, which checks the formatting with CSharpier (ADR-0148 in
-      # docs/decisions/project-template/), builds, tests and, for a library, packs and validates the package.
+      # launcher (ADR-1006, ADR-1016), then runs the Definition of Done, which checks the formatting with CSharpier
+      # (ADR-0148 in docs/decisions/project-template/), builds, tests and, for a library, packs and validates the
+      # package.
       - name: Definition of Done
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./build/gate.ps1
