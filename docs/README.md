@@ -29,9 +29,11 @@ offers. Every document in `docs/` has a line here.
   branch to <https://propertybag.ncode.io/>
   ([ADR-1008](decisions/1008-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md),
   [ADR-1009](decisions/1009-the-documentation-site-is-served-at-propertybag-ncode-io.md)).
-  `build/Assert-ApiMap.ps1` checks the API map against both `PublicAPI.Shipped.txt` files.
-  `build/site.ps1` builds, layout-checks and serves the site locally, with the toolchain cloned beside the main
-  checkout; `build/Test-Site.ps1` tests it offline, and the gate runs that test.
+  `build/Assert-ApiMap.ps1` checks the API map's data against both `PublicAPI.Shipped.txt` files, and the toolchain's
+  `ApiMap` draws it. `build/site.mjs`, the toolchain's launcher copied byte for byte
+  ([ADR-1016](decisions/1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md)), builds,
+  layout-checks and serves the site locally, with the toolchain cloned beside the main checkout;
+  `build/Test-Site.ps1` tests it offline, and the gate runs that test.
 - [api-compatibility.md](api-compatibility.md): how the public API of the published packages evolves and is checked,
   and how the package validation baseline is kept.
 
