@@ -7,9 +7,10 @@
     Checks the API map against PublicAPI.Shipped.txt: every shipped line is in exactly one entry of the map, and every
     line the map lists is shipped.
 .DESCRIPTION
-    The API map on /reference/api-map/ is the data in docs/site/_components/data/api-map.json, which ApiMap.astro
-    renders. Each of its entries lists in `api` the lines of src/NCode.PropertyBag.Abstractions/PublicAPI.Shipped.txt
-    and src/NCode.PropertyBag/PublicAPI.Shipped.txt it covers. The shipped lines are those the two files hold, the
+    The API map on /reference/api-map/ is the data in docs/site/_components/data/api-map.json, which the documentation
+    toolchain's ApiMap component renders. Each of its entries lists in `api` the lines of
+    src/NCode.PropertyBag.Abstractions/PublicAPI.Shipped.txt and src/NCode.PropertyBag/PublicAPI.Shipped.txt it
+    covers. The shipped lines are those the two files hold, the
     Abstractions file first, without their trailing white space, leaving out empty lines and lines that start with #.
     Lines are compared as ordinal strings.
 
