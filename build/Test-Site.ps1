@@ -4,26 +4,33 @@
 #requires -version 7
 <#
 .SYNOPSIS
-    Tests build/site.ps1 against a fake toolchain and a fake node, offline.
+    Tests build/site.mjs, the NCodeGroup/docs launcher, against fake toolchains, offline.
 .DESCRIPTION
-    Covers the script run from the main checkout, which finds the toolchain beside it; the script run from a worktree
-    of that checkout, which finds the same toolchain and passes -Out, -Port and -Browser on; node's exit code, which
-    the script returns; a missing toolchain; and no node on PATH. The fixture is a temporary Git repository with one
-    worktree, a toolchain folder beside it that holds only scripts/site.mjs, and a fake node that logs its arguments,
-    so it needs neither Node.js nor the NCodeGroup/docs toolchain. Each case checks the exit code and, where node
-    runs, the arguments it was given. Exits 1 on the first failed check. build/gate.ps1 runs it.
+    Covers the launcher run from the main checkout, which finds the toolchain beside it; the launcher run from a
+    worktree of that checkout, which finds the same toolchain and passes --out, --port and --browser on; the exit
+    code of the toolchain's script, which the launcher returns; DOCS_TOOLCHAIN and --toolchain, which name another
+    toolchain; a missing toolchain; a --toolchain or --toolchain= with no folder; a launcher outside any Git
+    repository, which cannot find the toolchain beside it; and no command, which runs the toolchain's script with no
+    arguments. The fixture is a temporary Git repository with one worktree and toolchain folders whose
+    scripts/site.mjs only log their arguments, so it needs Node.js but not the NCodeGroup/docs toolchain. Each case
+    checks the exit code and, where the toolchain runs, the arguments it was given. Without Node.js on PATH it prints
+    that it skipped and exits 0, as build/dod.ps1's Markdown stage does.
+    Exits 1 on the first failed check. build/gate.ps1 runs it.
 #>
 $ErrorActionPreference = 'Stop'
-$sitePs1 = Join-Path $PSScriptRoot 'site.ps1'
+if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue)) {
+    Write-Host 'Site launcher test: skipped, Node.js is not on PATH.'
+    exit 0
+}
+$siteMjs = Join-Path $PSScriptRoot 'site.mjs'
 $guid = [guid]::NewGuid().ToString('N')
 $root = Join-Path ([IO.Path]::GetTempPath()) "site-test-$guid"
 $main = Join-Path $root 'main'
 $wt = Join-Path $main '.claude/worktrees/wt'
-$log = Join-Path $root 'node.log'
-$marker = "fake toolchain $guid"
-$savedPath = $env:PATH
+$log = Join-Path $root 'toolchain.log'
 $savedLog = $env:SITE_TEST_LOG
 $savedExit = $env:SITE_TEST_EXIT
+$savedToolchain = $env:DOCS_TOOLCHAIN
 
 # Runs a native command of the fixture quietly and stops when it fails.
 function Invoke-Git {
@@ -31,14 +38,23 @@ function Invoke-Git {
     if ($LASTEXITCODE) { throw "git $($args -join ' ') exited $LASTEXITCODE" }
 }
 
-# Runs the script with the log deleted first; returns its exit code, its output and the lines node logged.
-function Invoke-Site {
-    param([string]$Script, [hashtable]$Parameters)
+# A fake toolchain's scripts/site.mjs logs its name, then its arguments, one per line, and exits with SITE_TEST_EXIT.
+function New-Toolchain([string]$Folder, [string]$Name) {
+    New-Item -ItemType Directory -Path (Join-Path $Folder 'scripts') -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $Folder 'scripts/site.mjs') -Value @(
+        "import { writeFileSync } from 'node:fs';"
+        "writeFileSync(process.env.SITE_TEST_LOG, ['$Name', ...process.argv.slice(2)].join('\n') + '\n');"
+        'process.exit(Number(process.env.SITE_TEST_EXIT ?? 0));'
+    )
+}
+
+# Runs the launcher of a checkout with the log deleted first; returns its exit code, its output and the lines logged.
+function Invoke-Site([string]$Checkout, [string[]]$Arguments) {
     Remove-Item -LiteralPath $log -ErrorAction SilentlyContinue
     $global:LASTEXITCODE = 0
-    $output = & $Script @Parameters 2>&1 | Out-String
+    $output = & node (Join-Path $Checkout 'build/site.mjs') @Arguments 2>&1 | Out-String
     $code = $LASTEXITCODE
-    $lines = if (Test-Path -LiteralPath $log) { @(Get-Content -LiteralPath $log) } else { @() }
+    $lines = @(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log })
     [pscustomobject]@{ Code = $code; Output = $output; Lines = $lines }
 }
 
@@ -46,26 +62,18 @@ function Assert-Code($Run, [int]$Expected) {
     if ($Run.Code -ne $Expected) { throw "exited $($Run.Code) instead of ${Expected}:`n$($Run.Output)" }
 }
 
-# A logged path is checked by reading a file through it, never by comparing its spelling.
-function Assert-FileHolds($Run, [int]$Index, [string]$Name, [string]$Text) {
+# The logged checkout is checked by reading whoami.txt through its path, never by comparing its spelling.
+function Assert-Checkout($Run, [int]$Index, [string]$Name) {
     $line = if ($Index -lt $Run.Lines.Count) { $Run.Lines[$Index] }
-    $path = if ($line -and $Name) { Join-Path $line $Name } else { $line }
+    $path = if ($line) { Join-Path $line 'whoami.txt' }
     $isFile = $path -and (Test-Path -LiteralPath $path -PathType Leaf)
     $first = if ($isFile) { Get-Content -LiteralPath $path -TotalCount 1 }
-    if ($first -cne $Text) { throw "line $($Index + 1) of the log, '$line', does not lead to $Name with '$Text'" }
+    if ($first -cne $Name) { throw "line $($Index + 1) of the log, '$line', does not lead to whoami.txt with '$Name'" }
 }
 
 function Assert-Line($Run, [int]$Index, [string]$Text) {
     if ($Index -ge $Run.Lines.Count -or $Run.Lines[$Index] -cne $Text) {
         throw "line $($Index + 1) of the log is '$($Run.Lines[$Index])' instead of '$Text'"
-    }
-}
-
-# The log holds the option, then its value on the next line.
-function Assert-Option($Run, [string]$Option, [string]$Value) {
-    $at = [array]::IndexOf($Run.Lines, $Option)
-    if ($at -lt 0 -or $at + 1 -ge $Run.Lines.Count -or $Run.Lines[$at + 1] -cne $Value) {
-        throw "the log has no $Option followed by '$Value':`n$($Run.Lines -join "`n")"
     }
 }
 
@@ -78,9 +86,9 @@ function Invoke-Case {
 
 New-Item -ItemType Directory -Path $root | Out-Null
 try {
-    # The main checkout, a Git repository that holds the script; its toolchain is the folder docs beside it.
+    # The main checkout, a Git repository that holds the launcher; its toolchain is the folder docs beside it.
     New-Item -ItemType Directory -Path (Join-Path $main 'build') -Force | Out-Null
-    Copy-Item -LiteralPath $sitePs1 -Destination (Join-Path $main 'build/site.ps1')
+    Copy-Item -LiteralPath $siteMjs -Destination (Join-Path $main 'build/site.mjs')
     Invoke-Git -C $main init -q -b main
     Invoke-Git -C $main add -A
     Invoke-Git -C $main -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit -q -m fixture
@@ -88,89 +96,103 @@ try {
     # Tells the two checkouts apart, whatever the spelling of their paths.
     Set-Content -LiteralPath (Join-Path $main 'whoami.txt') -Value 'main' -NoNewline
     Set-Content -LiteralPath (Join-Path $wt 'whoami.txt') -Value 'worktree' -NoNewline
-    New-Item -ItemType Directory -Path (Join-Path $root 'docs/scripts') -Force | Out-Null
-    Set-Content -LiteralPath (Join-Path $root 'docs/scripts/site.mjs') -Value $marker -NoNewline
-    New-Item -ItemType Directory -Path (Join-Path $root 'empty') | Out-Null
-
-    # The fake node logs its arguments, one per line, and exits with SITE_TEST_EXIT.
-    $bin = Join-Path $root 'bin'
-    New-Item -ItemType Directory -Path $bin | Out-Null
-    Set-Content -LiteralPath (Join-Path $bin 'node.ps1') -NoNewline -Value (
-        "Set-Content -LiteralPath `$env:SITE_TEST_LOG -Value `$args`n" +
-        "exit [int]`$env:SITE_TEST_EXIT`n")
-    if ($IsWindows) {
-        Set-Content -LiteralPath (Join-Path $bin 'node.cmd') -NoNewline -Value (
-            "@pwsh -NoProfile -File `"%~dp0node.ps1`" %*`r`n" +
-            "@exit /b %ERRORLEVEL%`r`n")
-    }
-    else {
-        $launcher = Join-Path $bin 'node'
-        Set-Content -LiteralPath $launcher -NoNewline -Value (
-            "#!/bin/sh`n" +
-            "exec pwsh -NoProfile -File `"`$(dirname `"`$0`")/node.ps1`" `"`$@`"`n")
-        chmod +x $launcher
-        if ($LASTEXITCODE) { throw "chmod exited $LASTEXITCODE" }
-    }
-    $env:PATH = $bin + [IO.Path]::PathSeparator + $savedPath
+    New-Toolchain (Join-Path $root 'docs') 'beside'
+    New-Toolchain (Join-Path $root 'elsewhere/docs') 'elsewhere'
     $env:SITE_TEST_LOG = $log
     $env:SITE_TEST_EXIT = '0'
+    $env:DOCS_TOOLCHAIN = $null
     $out = Join-Path $root 'out'
 
     Invoke-Case 'the main checkout finds the toolchain beside it' {
-        $run = Invoke-Site (Join-Path $main 'build/site.ps1') @{ Command = 'build'; Out = $out }
+        $run = Invoke-Site $main @('build', '--out', $out)
         Assert-Code $run 0
-        Assert-FileHolds $run 0 '' $marker
+        Assert-Line $run 0 'beside'
         Assert-Line $run 1 'build'
-        Assert-FileHolds $run 2 'whoami.txt' 'main'
+        Assert-Checkout $run 2 'main'
         Assert-Line $run 3 '--out'
-        if ([IO.Path]::GetFullPath($run.Lines[4]) -ne [IO.Path]::GetFullPath($out)) {
-            throw "line 5 of the log is '$($run.Lines[4])' instead of '$out'"
-        }
+        Assert-Line $run 4 $out
     }
 
     Invoke-Case 'a worktree finds the same toolchain' {
-        $run = Invoke-Site (Join-Path $wt 'build/site.ps1') @{
-            Command = 'check'; Out = $out; Port = 4500; Browser = 'chrome'
-        }
+        $run = Invoke-Site $wt @('check', '--out', $out, '--port', '4500', '--browser', 'chrome')
         Assert-Code $run 0
-        Assert-FileHolds $run 0 '' $marker
+        Assert-Line $run 0 'beside'
         Assert-Line $run 1 'check'
-        Assert-FileHolds $run 2 'whoami.txt' 'worktree'
-        Assert-Option $run '--out' $out
-        Assert-Option $run '--port' '4500'
-        Assert-Option $run '--browser' 'chrome'
+        Assert-Checkout $run 2 'worktree'
+        Assert-Line $run 3 '--out'
+        Assert-Line $run 4 $out
+        Assert-Line $run 5 '--port'
+        Assert-Line $run 6 '4500'
+        Assert-Line $run 7 '--browser'
+        Assert-Line $run 8 'chrome'
     }
 
-    Invoke-Case "node's exit code passes through" {
+    Invoke-Case "the toolchain's exit code passes through" {
         $env:SITE_TEST_EXIT = '3'
-        try { $run = Invoke-Site (Join-Path $main 'build/site.ps1') @{ Command = 'preview' } }
+        try { $run = Invoke-Site $main @('preview') }
         finally { $env:SITE_TEST_EXIT = '0' }
         Assert-Code $run 3
     }
 
-    Invoke-Case 'a missing toolchain fails' {
-        $run = Invoke-Site (Join-Path $main 'build/site.ps1') @{
-            Command = 'build'; Toolchain = (Join-Path $root 'nowhere')
+    Invoke-Case 'DOCS_TOOLCHAIN and --toolchain name another toolchain' {
+        $env:DOCS_TOOLCHAIN = Join-Path $root 'elsewhere/docs'
+        try {
+            $run = Invoke-Site $main @('build')
+            Assert-Code $run 0
+            Assert-Line $run 0 'elsewhere'
+            $run = Invoke-Site $main @('build', '--toolchain', (Join-Path $root 'docs'))
+            Assert-Code $run 0
+            Assert-Line $run 0 'beside'
+            if ($run.Lines -contains '--toolchain') { throw 'the launcher passed --toolchain on' }
         }
-        Assert-Code $run 1
-        if ($run.Output -notmatch 'Site: FAILED\. No NCodeGroup/docs toolchain') { throw "printed:`n$($run.Output)" }
-        if (Test-Path -LiteralPath $log) { throw 'node ran' }
+        finally { $env:DOCS_TOOLCHAIN = $null }
     }
 
-    Invoke-Case 'no node on PATH fails' {
-        $env:PATH = Join-Path $root 'empty'
-        try {
-            $run = Invoke-Site (Join-Path $main 'build/site.ps1') @{ Command = 'build'; Toolchain = "$root/docs" }
-        }
-        finally { $env:PATH = $bin + [IO.Path]::PathSeparator + $savedPath }
+    Invoke-Case 'a missing toolchain fails' {
+        $run = Invoke-Site $main @('build', "--toolchain=$(Join-Path $root 'nowhere')")
         Assert-Code $run 1
-        if ($run.Output -notmatch 'Node\.js is not on PATH') { throw "printed:`n$($run.Output)" }
+        if ($run.Output -notmatch 'No NCodeGroup/docs toolchain at') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case '--toolchain without a folder fails' {
+        $run = Invoke-Site $main @('build', '--toolchain', '--out', $out)
+        Assert-Code $run 2
+        if ($run.Output -notmatch '--toolchain needs a folder\.') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case 'outside a Git repository the launcher cannot find the toolchain' {
+        New-Item -ItemType Directory -Path (Join-Path $root 'outside/build') -Force | Out-Null
+        Copy-Item -LiteralPath $siteMjs -Destination (Join-Path $root 'outside/build/site.mjs')
+        $savedCeiling = $env:GIT_CEILING_DIRECTORIES
+        # Git never looks above the fixture, wherever the temporary folder is.
+        $env:GIT_CEILING_DIRECTORIES = $root
+        try { $run = Invoke-Site (Join-Path $root 'outside') @('build') }
+        finally { $env:GIT_CEILING_DIRECTORIES = $savedCeiling }
+        Assert-Code $run 1
+        if ($run.Output -notmatch 'git cannot name the main checkout') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case '--toolchain= without a folder fails' {
+        $run = Invoke-Site $main @('build', '--toolchain=')
+        Assert-Code $run 2
+        if ($run.Output -notmatch '--toolchain needs a folder\.') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case 'no command runs the toolchain with no arguments' {
+        $run = Invoke-Site $main @()
+        Assert-Code $run 0
+        Assert-Line $run 0 'beside'
+        if ($run.Lines.Count -ne 1) { throw "the toolchain got arguments:`n$($run.Lines -join "`n")" }
     }
 }
 finally {
-    $env:PATH = $savedPath
     $env:SITE_TEST_LOG = $savedLog
     $env:SITE_TEST_EXIT = $savedExit
+    $env:DOCS_TOOLCHAIN = $savedToolchain
     $removal = git -C $main worktree remove --force $wt 2>&1
     if ($LASTEXITCODE) { Write-Warning "git worktree remove $wt failed: $($removal -join ' ')" }
     Remove-Item -LiteralPath $root -Recurse -Force

@@ -67,9 +67,9 @@ override in `AGENTS.md`.
 | [1002](1002-the-packages-target-only-supported-lts-dotnet-versions.md) | The packages target only supported LTS .NET versions | Accepted (amended by 1015) |
 | [1003](1003-readme-samples-are-compiled-tests-that-markdownsnippets-copies-into-the-readmes.md) | README samples are compiled tests that MarkdownSnippets copies into the READMEs | Accepted |
 | [1004](1004-public-names-pass-the-naming-analyzers-without-suppressions.md) | Public names pass the naming analyzers without suppressions (supersedes 1001) | Accepted |
-| [1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md) | The documentation site is narrative guides, built by a shared toolchain outside this repository | Accepted |
+| [1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md) | The documentation site is narrative guides, built by a shared toolchain outside this repository | Accepted (amended by 1016) |
 | [1006](1006-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md) | Site samples are compiled tests in a project of their own, included by key when the site is built | Accepted |
-| [1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md) | NCodeGroup/docs releases are taken without a cooldown during the build-out | Accepted (amended by 1013) |
+| [1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md) | NCodeGroup/docs releases are taken without a cooldown during the build-out | Accepted (amended by 1013 and 1017) |
 | [1008](1008-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md) | The documentation site is published to GitHub Pages from the default branch | Accepted |
 | [1009](1009-the-documentation-site-is-served-at-propertybag-ncode-io.md) | The documentation site is served at propertybag.ncode.io | Accepted |
 | [1010](1010-package-builds-are-reproducible-and-ci-compares-rebuilds-entry-by-entry.md) | Package builds are reproducible, and CI compares rebuilds entry by entry | Accepted (amended by 1012) |
@@ -78,3 +78,5 @@ override in `AGENTS.md`.
 | [1013](1013-ncode-review-v1-5-0-is-adopted-inside-the-cooldown-for-the-approver.md) | NCode Review v1.5.0 is adopted inside the cooldown for the approver (amends 1007) | Accepted |
 | [1014](1014-the-project-keeps-one-owner-and-aims-for-the-openssf-best-practices-passing-level.md) | The project keeps one owner and aims for the OpenSSF Best Practices passing level | Accepted |
 | [1015](1015-the-packages-depend-on-their-target-frameworks-release-band.md) | The packages depend on their target framework's release band (amends 1002) | Accepted |
+| [1016](1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md) | The documentation site is laid out on the toolchain's library master page (amends 1005) | Accepted |
+| [1017](1017-the-documentation-toolchains-pin-is-the-commit-docs-yml-names.md) | The documentation toolchain's pin is the commit docs.yml names (amends 1007) | Accepted |
