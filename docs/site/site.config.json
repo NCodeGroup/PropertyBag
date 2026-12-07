@@ -4,6 +4,7 @@
   "description": "A strongly typed property bag for .NET: values stored and read by typed keys, scoped values that restore the previous one, clones and dependency injection.",
   "product": "PropertyBag",
   "mark": "ncode",
+  "package": { "id": "NCode.PropertyBag", "coverage": true, "bestPractices": "16954" },
   "repository": {
     "url": "https://github.com/NCodeGroup/PropertyBag",
     "branch": "main"
