@@ -1,6 +1,6 @@
 # 1005. The documentation site is narrative guides, built by a shared toolchain outside this repository
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1016)
 - **Date:** 2026-11-20
 - **Deciders:** NCode.PropertyBag maintainers
 
