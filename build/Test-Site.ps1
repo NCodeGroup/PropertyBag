@@ -9,10 +9,12 @@
     Covers the launcher run from the main checkout, which finds the toolchain beside it; the launcher run from a
     worktree of that checkout, which finds the same toolchain and passes --out, --port and --browser on; the exit
     code of the toolchain's script, which the launcher returns; DOCS_TOOLCHAIN and --toolchain, which name another
-    toolchain; a missing toolchain; and a --toolchain with no folder. The fixture is a temporary Git repository with
-    one worktree and toolchain folders whose scripts/site.mjs only log their arguments, so it needs Node.js but not
-    the NCodeGroup/docs toolchain. Each case checks the exit code and, where the toolchain runs, the arguments it was
-    given. Without Node.js on PATH it prints that it skipped and exits 0, as build/dod.ps1's Markdown stage does.
+    toolchain; a missing toolchain; a --toolchain or --toolchain= with no folder; a launcher outside any Git
+    repository, which cannot find the toolchain beside it; and no command, which runs the toolchain's script with no
+    arguments. The fixture is a temporary Git repository with one worktree and toolchain folders whose
+    scripts/site.mjs only log their arguments, so it needs Node.js but not the NCodeGroup/docs toolchain. Each case
+    checks the exit code and, where the toolchain runs, the arguments it was given. Without Node.js on PATH it prints
+    that it skipped and exits 0, as build/dod.ps1's Markdown stage does.
     Exits 1 on the first failed check. build/gate.ps1 runs it.
 #>
 $ErrorActionPreference = 'Stop'
@@ -52,7 +54,7 @@ function Invoke-Site([string]$Checkout, [string[]]$Arguments) {
     $global:LASTEXITCODE = 0
     $output = & node (Join-Path $Checkout 'build/site.mjs') @Arguments 2>&1 | Out-String
     $code = $LASTEXITCODE
-    $lines = if (Test-Path -LiteralPath $log) { @(Get-Content -LiteralPath $log) } else { @() }
+    $lines = @(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log })
     [pscustomobject]@{ Code = $code; Output = $output; Lines = $lines }
 }
 
@@ -158,6 +160,33 @@ try {
         Assert-Code $run 2
         if ($run.Output -notmatch '--toolchain needs a folder\.') { throw "printed:`n$($run.Output)" }
         if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case 'outside a Git repository the launcher cannot find the toolchain' {
+        New-Item -ItemType Directory -Path (Join-Path $root 'outside/build') -Force | Out-Null
+        Copy-Item -LiteralPath $siteMjs -Destination (Join-Path $root 'outside/build/site.mjs')
+        $savedCeiling = $env:GIT_CEILING_DIRECTORIES
+        # Git never looks above the fixture, wherever the temporary folder is.
+        $env:GIT_CEILING_DIRECTORIES = $root
+        try { $run = Invoke-Site (Join-Path $root 'outside') @('build') }
+        finally { $env:GIT_CEILING_DIRECTORIES = $savedCeiling }
+        Assert-Code $run 1
+        if ($run.Output -notmatch 'git cannot name the main checkout') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case '--toolchain= without a folder fails' {
+        $run = Invoke-Site $main @('build', '--toolchain=')
+        Assert-Code $run 2
+        if ($run.Output -notmatch '--toolchain needs a folder\.') { throw "printed:`n$($run.Output)" }
+        if (Test-Path -LiteralPath $log) { throw 'the toolchain ran' }
+    }
+
+    Invoke-Case 'no command runs the toolchain with no arguments' {
+        $run = Invoke-Site $main @()
+        Assert-Code $run 0
+        Assert-Line $run 0 'beside'
+        if ($run.Lines.Count -ne 1) { throw "the toolchain got arguments:`n$($run.Lines -join "`n")" }
     }
 }
 finally {
