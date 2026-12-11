@@ -3,6 +3,8 @@ title: Create bags with dependency injection
 description: Register the factory with AddPropertyBag, inject IPropertyBagFactory, or replace the factory PropertyBagFactory uses.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A bag is cheap to create, so code that needs one asks a factory for it. This page shows how to register the factory with a service container, how to create a bag per unit of work, how to use your own factory, how to create bags without a container, and what to watch for.
 
 ## Register the factory
@@ -35,9 +37,25 @@ Inject `IPropertyBagFactory` and call `Create()`. Each call returns a new, empty
 
 ## Pitfalls
 
-- `PropertyBagFactory.DefaultFactory` and `DefaultPropertyBagFactory.Singleton` are process-wide. A test that sets one restores it in a `finally` block and runs alone, after the parallel test classes, so no other test creates a bag through the static factory meanwhile.
-- The container's factory is its own `DefaultPropertyBagFactory`, not `DefaultPropertyBagFactory.Singleton`. Setting `Singleton` or `DefaultFactory` does not change what the container returns, and registering a factory does not change what `PropertyBagFactory.Create()` returns.
-- Calling `AddPropertyBag()` twice registers one factory.
-- A bag created from the factory is not thread-safe. Do not store one in a singleton service that several requests share.
+<Pitfalls>
+
+- **Setting the static factory in a test.**
+  - *You write* a test that sets `PropertyBagFactory.DefaultFactory` or `DefaultPropertyBagFactory.Singleton` while other tests run.
+  - *What happens:* both are process-wide, so another test that creates a bag through the static factory meanwhile gets a bag from your factory.
+  - *Write instead:* restore the default in a `finally` block, and run the test alone, after the parallel test classes.
+- **Expecting the container and the static factory to share a factory.**
+  - *You write* a new `DefaultPropertyBagFactory.Singleton` or `PropertyBagFactory.DefaultFactory` to change the bags the container returns, or register a factory to change what `PropertyBagFactory.Create()` returns.
+  - *What happens:* the container's factory is its own `DefaultPropertyBagFactory`, not `DefaultPropertyBagFactory.Singleton`, so neither change reaches the other.
+  - *Write instead:* register your factory with the container for the bags it injects, and set `PropertyBagFactory.DefaultFactory` for the static calls.
+- **Calling `AddPropertyBag()` twice.**
+  - *You write* `AddPropertyBag()` twice for one service collection, such as once in each module that needs a bag.
+  - *What happens:* the container holds one factory, because the call adds a factory only when none is registered.
+  - *Write instead:* keep the calls, which are safe to repeat, and register your own factory before the first one.
+- **Keeping a bag in a singleton service.**
+  - *You write* a singleton service that creates a bag from the factory once and keeps it.
+  - *What happens:* the requests the service serves share that bag, and a bag created from the factory is not thread-safe.
+  - *Write instead:* inject `IPropertyBagFactory` and call `Create()` for each request or operation.
+
+</Pitfalls>
 
 See the [API map](/reference/api-map/) for every member of the factories, and [store and read values](/guides/store-and-read-values/) for what to do with the bag once you have it.
