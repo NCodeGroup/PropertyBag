@@ -3,6 +3,8 @@ title: Share, clone and enumerate a bag
 description: Hand out a read-only or protected view, take an independent copy, and list what a PropertyBagDictionary holds.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A bag often leaves the code that fills it. This page shows how to hand out a read-only view, how to hand out a protected view that cannot be cast back to a writable bag, how to take a copy that changes on its own, how to list what a `PropertyBagDictionary` holds, and what to watch for.
 
 ## Hand out a read-only view
@@ -40,7 +42,23 @@ A bag often leaves the code that fills it. This page shows how to hand out a rea
 
 ## Pitfalls
 
-- A plain `IReadOnlyPropertyBag` is not a protection: code that holds one can cast it back to `IPropertyBag`. Hand out `AsReadOnly()` when the receiver must not write, or `Clone()` when it must not see later changes either.
-- A shared mutable value changes in both bags. `Clone` shares every value that is not `ICloneable`, so a `List<int>` is one list in the original and the copy.
-- An `ICloneable` value's own `Clone()` may be shallow, as an array's is: the copy of an array of lists holds the same lists.
-- The indexer gives `null` both for a missing key and for a stored `null`. Use `ContainsKey` or `TryGetValue` to tell them apart.
+<Pitfalls>
+
+- **Handing out the bag as `IReadOnlyPropertyBag`.**
+  - *You write* a method that passes its bag as a plain `IReadOnlyPropertyBag`, so the receiver cannot write.
+  - *What happens:* a plain `IReadOnlyPropertyBag` is not a protection: code that holds one can cast it back to `IPropertyBag`.
+  - *Write instead:* `AsReadOnly()` when the receiver must not write, or `Clone()` when it must not see later changes either.
+- **Changing a shared mutable value in a copy.**
+  - *You write* `Clone()` of a bag that holds a `List<int>`, then a change to the list in the copy.
+  - *What happens:* `Clone` shares every value that is not `ICloneable`, so the list is one list in the original and the copy, and the change shows in both bags.
+  - *Write instead:* a new list stored in the copy with `SetValue` before you change it.
+- **Relying on a shallow `Clone()`.**
+  - *You write* `Clone()` of a bag that holds an array of lists.
+  - *What happens:* an `ICloneable` value's own `Clone()` may be shallow, as an array's is: the copy of an array of lists holds the same lists.
+  - *Write instead:* values whose own `Clone()` copies as deep as you need, or new values stored in the copy.
+- **Testing the indexer for `null`.**
+  - *You write* the indexer, and a test of its result for `null`, to find a missing key.
+  - *What happens:* the indexer gives `null` both for a missing key and for a stored `null`.
+  - *Write instead:* `ContainsKey` or `TryGetValue`, which tell them apart.
+
+</Pitfalls>

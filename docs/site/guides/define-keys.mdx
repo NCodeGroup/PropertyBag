@@ -3,6 +3,8 @@ title: Define keys
 description: Declare a typed key once and use it wherever a value is stored or read.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A bag stores each value under a key, and the key carries the type of the value, so reading a value needs no cast. This page shows how to declare keys and what makes two keys the same.
 
 ## Declare a key
@@ -31,6 +33,19 @@ Keys compare by value. Code that builds its own key with the same type and name 
 ```cs snippet=SiteDefineKeysPitfalls
 ```
 
-- `default` and the parameterless constructor give a key whose `Name` is `null`.
-- Names compare ordinally and are case-sensitive: `"UserName"` and `"username"` are two keys.
-- `PropertyBagKey<string>` and `PropertyBagKey<string?>` are one key, while `PropertyBagKey<int>` and `PropertyBagKey<int?>` are two, as [key identity](/concepts/key-identity/) explains.
+<Pitfalls>
+
+- **A key with no name.**
+  - *You write* `default(PropertyBagKey<string>)` or `new PropertyBagKey<string>()`, the parameterless constructor.
+  - *What happens:* the key's `Name` is `null`.
+  - *Write instead:* a key made from a name, such as `new PropertyBagKey<string>("UserName")`.
+- **A name in another letter case.**
+  - *You write* `new PropertyBagKey<string>("username")` to read a value stored under `"UserName"`.
+  - *What happens:* names compare ordinally and are case-sensitive, so `"UserName"` and `"username"` are two keys and the read finds nothing.
+  - *Write instead:* one declaration of the key that every caller shares, so every caller spells the name the same way.
+- **A nullable type argument.**
+  - *You write* `PropertyBagKey<int>` in one place and `PropertyBagKey<int?>` in another for the same value.
+  - *What happens:* they are two keys, while `PropertyBagKey<string>` and `PropertyBagKey<string?>` are one, as [key identity](/concepts/key-identity/) explains.
+  - *Write instead:* the same type argument wherever the key is declared, or one shared declaration.
+
+</Pitfalls>

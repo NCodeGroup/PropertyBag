@@ -3,6 +3,8 @@ title: Store and read values
 description: Set, read, replace and remove values, and tell a stored null from a missing key.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A bag holds one value for each key. This page shows how to store a value, read it back, replace it, remove it, and how a stored `null` differs from a key the bag does not hold.
 
 ## Set values
@@ -49,10 +51,25 @@ A bag holds one value for each key. This page shows how to store a value, read i
 
 ## Pitfalls
 
-- `true` from `TryGetValue` does not mean the value is non-null when `T` is nullable. Test the value as well when `null` is possible.
-- With a `PropertyBagKey<string?>`, `TryGetValue(key, out _)` infers `string` from the discard and fails the build under nullable warnings as errors (CS8620). A typed `out string? name` declaration fails the same way (CS8620), because the type argument is inferred as `string` from the out argument too. Name the type argument, `TryGetValue<string?>(key, out var name)` or `TryGetValue<string?>(key, out _)`, or read into `out var`.
-- A key of another type finds nothing and returns `false`, with no cast and no exception.
-- `Remove` with a key of another type removes nothing.
-- `TryAdd`, `GetOrAdd` and `TryRemove` read and then write, so on a bag shared between threads they race; `ConcurrentPropertyBagDictionary` has atomic versions, see [share a bag across threads](/guides/share-across-threads/).
+<Pitfalls>
+
+- **Taking `true` for a value that is not `null`.**
+  - *You write* `TryGetValue` with a nullable `T`, and use the value as non-null when it returns `true`.
+  - *What happens:* `true` from `TryGetValue` does not mean the value is non-null when `T` is nullable.
+  - *Write instead:* a test of the value as well when `null` is possible.
+- **A discard or a typed `out` with a nullable key.**
+  - *You write* `TryGetValue(key, out _)` or `TryGetValue(key, out string? name)` with a `PropertyBagKey<string?>`.
+  - *What happens:* the type argument is inferred as `string` from the out argument, and the build fails under nullable warnings as errors (CS8620).
+  - *Write instead:* the type argument by name, `TryGetValue<string?>(key, out var name)` or `TryGetValue<string?>(key, out _)`, or a read into `out var`.
+- **A key of another type.**
+  - *You write* `TryGetValue` or `Remove` with a key whose type differs from the type of the key the value was stored under.
+  - *What happens:* `TryGetValue` finds nothing and returns `false`, with no cast and no exception, and `Remove` removes nothing.
+  - *Write instead:* the key the value was stored under, declared once and shared.
+- **Reading then writing on a shared bag.**
+  - *You write* `TryAdd`, `GetOrAdd` or `TryRemove` on a bag shared between threads.
+  - *What happens:* they read and then write, so the threads race.
+  - *Write instead:* a `ConcurrentPropertyBagDictionary`, which has atomic versions, as [share a bag across threads](/guides/share-across-threads/) shows.
+
+</Pitfalls>
 
 To have the key named after a variable instead, see [name keys after variables](/guides/infer-key-names/) for `SetValue(value)` and `TryGetValue(out value)`.
