@@ -46,11 +46,11 @@ A scope in a child restores the child's own previous state: the previous own val
 - **Listing a child's entries.**
   - *You write* a cast of a child to `IReadOnlyDictionary<PropertyBagKey, object?>` to enumerate it.
   - *What happens:* a child does not enumerate: it does not implement `IReadOnlyDictionary<PropertyBagKey, object?>`.
-  - *Write instead:* a `PropertyBagDictionary` where you list entries, and a child only where you read and write by key.
+  - *Write instead:* reading each key you need, since a child answers by key and does not list its entries.
 - **Sharing a child between threads.**
   - *You write* one child, or its parent, shared between threads that write.
   - *What happens:* a child holds no lock, so the writes race.
-  - *Write instead:* a child for each thread, and a [`ConcurrentPropertyBagDictionary`](/guides/share-across-threads/) for a bag that threads share.
+  - *Write instead:* one child, and one parent, for each thread that writes, so no two threads write to the same bag.
 - **A deep chain of children.**
   - *You write* a child of a child of a child, many levels deep.
   - *What happens:* a read of a key that no level holds costs one lookup per level.
