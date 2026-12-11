@@ -3,6 +3,8 @@ title: Scope a value
 description: Override a value for the length of a using block, and get the previous value back when the scope is disposed.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A scope sets a value for a key and gives the previous value back when the scope ends. This page shows how to override a value for a `using` block, what happens to a key that held nothing, how scopes nest, and what to watch for.
 
 ## Override a value
@@ -38,8 +40,21 @@ A `SetValue` made inside a scope does not outlast it. Disposing the scope restor
 ```cs snippet=SiteScopeAValueSetInside
 ```
 
-- A second `Dispose` does nothing: a scope acts once.
-- A `DefaultPropertyBagScope` built with its public constructor removes its key instead of restoring it, as [how the default bag works](/concepts/how-the-default-bag-works/) explains.
-- A bag and its scopes hold no lock, so do not share one bag between threads that scope or set values at the same time.
+<Pitfalls>
+
+- **Disposing a scope twice.**
+  - *You write* a second `Dispose()` on a scope, to restore its key again.
+  - *What happens:* nothing: a scope acts once.
+  - *Write instead:* one `Dispose()` for each scope, with a `using` statement or declaration.
+- **Building a `DefaultPropertyBagScope` yourself.**
+  - *You write* a `DefaultPropertyBagScope` with its public constructor.
+  - *What happens:* disposing it removes its key instead of restoring it, as [how the default bag works](/concepts/how-the-default-bag-works/) explains.
+  - *Write instead:* `Scope` on the bag, whose scope restores the value the key held.
+- **Scoping one bag from several threads.**
+  - *You write* one bag shared between threads that scope or set values at the same time.
+  - *What happens:* a bag and its scopes hold no lock, so the threads race.
+  - *Write instead:* a bag for each thread.
+
+</Pitfalls>
 
 The decision behind this behavior is [ADR-1000](https://github.com/NCodeGroup/PropertyBag/blob/main/docs/decisions/1000-disposing-a-scope-restores-the-previous-value.md).
