@@ -3,6 +3,8 @@ title: Layer a child bag over a parent
 description: Create a child bag that reads through to a parent, overrides or hides its values, scopes a value and clones without touching the parent.
 ---
 
+import { Pitfalls } from '@ncodegroup/docs/components';
+
 A child bag holds its own entries on top of a parent bag. This page shows how to create a child, hide a parent value, scope a value in a child, copy a child, and what to watch for.
 
 ## Create a child
@@ -35,7 +37,23 @@ A scope in a child restores the child's own previous state: the previous own val
 
 ## Pitfalls
 
-- A child sees later parent changes. Call `Clone()` on the parent when you need a snapshot to layer over.
-- A child does not enumerate: it does not implement `IReadOnlyDictionary<PropertyBagKey, object?>`.
-- A child holds no lock. Do not share one child, or its parent, between threads that write.
-- A deep chain of children costs one lookup per level on a miss, so keep chains short.
+<Pitfalls>
+
+- **Layering over a parent that keeps changing.**
+  - *You write* `parent.CreateChild()` and expect the child to keep the parent's values as they were.
+  - *What happens:* a child reads through to its parent, so it sees later parent changes.
+  - *Write instead:* `parent.Clone().CreateChild()`, a child over a snapshot of the parent.
+- **Listing a child's entries.**
+  - *You write* a cast of a child to `IReadOnlyDictionary<PropertyBagKey, object?>` to enumerate it.
+  - *What happens:* a child does not enumerate: it does not implement `IReadOnlyDictionary<PropertyBagKey, object?>`.
+  - *Write instead:* a `PropertyBagDictionary` where you list entries, and a child only where you read and write by key.
+- **Sharing a child between threads.**
+  - *You write* one child, or its parent, shared between threads that write.
+  - *What happens:* a child holds no lock, so the writes race.
+  - *Write instead:* a child for each thread, and a [`ConcurrentPropertyBagDictionary`](/guides/share-across-threads/) for a bag that threads share.
+- **A deep chain of children.**
+  - *You write* a child of a child of a child, many levels deep.
+  - *What happens:* a read of a key that no level holds costs one lookup per level.
+  - *Write instead:* a short chain, such as one child over its parent.
+
+</Pitfalls>
