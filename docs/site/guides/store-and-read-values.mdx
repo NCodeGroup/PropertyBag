@@ -65,7 +65,7 @@ A bag holds one value for each key. This page shows how to store a value, read i
   - *You write* `TryGetValue` or `Remove` with a key whose type differs from the type of the key the value was stored under.
   - *What happens:* `TryGetValue` finds nothing and returns `false`, with no cast and no exception, and `Remove` removes nothing.
   - *Write instead:* the key the value was stored under, declared once and shared.
-- **Adding only when missing on a shared bag.**
+- **Reading then writing on a shared bag.**
   - *You write* `TryAdd`, `GetOrAdd` or `TryRemove` on a bag shared between threads.
   - *What happens:* they read and then write, so the threads race.
   - *Write instead:* a `ConcurrentPropertyBagDictionary`, which has atomic versions, as [share a bag across threads](/guides/share-across-threads/) shows.
