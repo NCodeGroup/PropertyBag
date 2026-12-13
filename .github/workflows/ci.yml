@@ -131,11 +131,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/install-dotnet
-      # Native AOT links with clang and zlib's development files. The runner image has them, so this does nothing
-      # there and keeps the job working on an image that lacks them.
+      # Native AOT links with clang and zlib's development files. The runner image has them, so the install does
+      # nothing there and keeps the job working on an image that lacks them; the update keeps it from failing on stale
+      # package lists.
       - name: Install the Native AOT toolchain
         shell: bash
-        run: sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
       - name: Publish and run the Native AOT smoke application
         run: ./build/Test-Aot.ps1
 

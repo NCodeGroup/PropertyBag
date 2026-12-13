@@ -38,4 +38,5 @@ try {
 }
 finally {
     Remove-Item -LiteralPath $output -Recurse -Force -ErrorAction SilentlyContinue
+    if (Test-Path -LiteralPath $output) { Write-Warning "The publish output at $output could not be deleted." }
 }

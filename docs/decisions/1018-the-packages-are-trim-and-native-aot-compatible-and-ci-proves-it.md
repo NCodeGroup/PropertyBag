@@ -59,5 +59,3 @@ Linux, which the .NET SDK does not install.
 - `tests/NCode.PropertyBag.AotSmoke/Program.cs`
 - `build/Test-Aot.ps1`
 - [Native AOT deployment](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
-- [ADR-1002](1002-the-packages-target-only-supported-lts-dotnet-versions.md): the packages target only supported
-  LTS .NET versions.
