@@ -114,6 +114,32 @@ jobs:
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./.template/Test-ReproducibleBuild.ps1
 
+  # Publishes tests/NCode.PropertyBag.AotSmoke with Native AOT and runs it, so a change that breaks a trimmed or
+  # ahead-of-time compiled application fails here (ADR-1018). It holds no permission beyond the workflow's
+  # contents: read.
+  native-aot:
+    name: Native AOT smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Nerdbank.GitVersioning calculates the version height from the history, which a shallow clone lacks.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/install-dotnet
+      # Native AOT links with clang and zlib's development files. The runner image has them, so the install does
+      # nothing there and keeps the job working on an image that lacks them; the update keeps it from failing on stale
+      # package lists.
+      - name: Install the Native AOT toolchain
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
+      - name: Publish and run the Native AOT smoke application
+        run: ./build/Test-Aot.ps1
+
   # Checks every Markdown file Git tracks outside a vendor/ folder, whose copies keep their source's links: each
   # relative link and heading anchor points to something that exists. The merge gate requires this job (the template's
   # ADR-0064). It runs on the runner's own Node.js, in any stack, and holds no permission beyond the workflow's

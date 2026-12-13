@@ -72,11 +72,13 @@ flowchart LR
 | `DefaultRegistration` | `services.AddPropertyBag()` registers `DefaultPropertyBagFactory` as the singleton `IPropertyBagFactory` with `TryAddSingleton`, so an earlier registration wins |
 | `NCode.PropertyBag.Tests` | xUnit tests of every type above, on the packages' target framework |
 | `NCode.PropertyBag.Site.Tests` | The documentation site's samples, compiled against the public API only, on the packages' target framework ([ADR-1006](decisions/1006-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md)) |
+| `NCode.PropertyBag.AotSmoke` | A console application published with Native AOT that creates, scopes, layers, clones and shares bags and exits 0, which `build/Test-Aot.ps1` publishes and runs ([ADR-1018](decisions/1018-the-packages-are-trim-and-native-aot-compatible-and-ci-proves-it.md)) |
 | `docs/site/` | The documentation site's pages, settings and API map, built by NCodeGroup/docs ([ADR-1005](decisions/1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)) |
 
 Each package's project is in its own folder under `src/`, `src/NCode.PropertyBag.Abstractions/` and
-`src/NCode.PropertyBag/`, the tests are in `tests/NCode.PropertyBag.Tests/` and the site samples are in
-`tests/NCode.PropertyBag.Site.Tests/`.
+`src/NCode.PropertyBag/`, the tests are in `tests/NCode.PropertyBag.Tests/`, the site samples are in
+`tests/NCode.PropertyBag.Site.Tests/` and the Native AOT smoke application is in
+`tests/NCode.PropertyBag.AotSmoke/`.
 
 The packages do no I/O, start no threads, and share no state except the two settable factory properties.
 
@@ -121,6 +123,11 @@ and `reproducible-build.yml` rebuilds the newest release's tag every Monday and 
 packages with `build/Compare-Packages.ps1`
 ([ADR-1010](decisions/1010-package-builds-are-reproducible-and-ci-compares-rebuilds-entry-by-entry.md),
 [ADR-1012](decisions/1012-the-template-ci-job-builds-each-commit-twice-and-the-project-workflow-rebuilds-releases.md)).
+
+The `native-aot` job of `ci.yml` publishes `tests/NCode.PropertyBag.AotSmoke` with Native AOT and runs it with
+`build/Test-Aot.ps1`, which proves both packages work trimmed and ahead-of-time compiled; their projects set
+`IsAotCompatible`, so the build reports a trim or Native AOT finding as an error
+([ADR-1018](decisions/1018-the-packages-are-trim-and-native-aot-compatible-and-ci-proves-it.md)).
 
 `docs.yml` builds the documentation site with NCodeGroup/docs, pinned by commit, on every pull request and publishes it
 to GitHub Pages at https://propertybag.ncode.io/ from every push to `main`

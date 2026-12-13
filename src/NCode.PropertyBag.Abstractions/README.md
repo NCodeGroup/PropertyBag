@@ -16,6 +16,8 @@ dotnet add package NCode.PropertyBag.Abstractions
 
 The target frameworks are the ones the package's `.csproj` declares; they are listed on [nuget.org's Frameworks tab](https://www.nuget.org/packages/NCode.PropertyBag.Abstractions#supportedframeworks-body-tab) and shown by the badge above. [CHANGELOG.md](https://github.com/NCodeGroup/PropertyBag/blob/main/CHANGELOG.md) records when a framework is added or dropped and which release line to stay on.
 
+The package is trim and Native AOT compatible: it declares `IsAotCompatible`, so an application that publishes with trimming or Native AOT can use it, and CI publishes a smoke application with Native AOT to prove it.
+
 ## Example
 
 A library defines its keys once and reads and writes through the interfaces:

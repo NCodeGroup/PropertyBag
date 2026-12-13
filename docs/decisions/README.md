@@ -82,3 +82,4 @@ override in `AGENTS.md`.
 | [1015](1015-the-packages-depend-on-their-target-frameworks-release-band.md) | The packages depend on their target framework's release band (amends 1002) | Accepted |
 | [1016](1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md) | The documentation site is laid out on the toolchain's library master page (amends 1005) | Accepted |
 | [1017](1017-the-documentation-toolchains-pin-is-the-commit-docs-yml-names.md) | The documentation toolchain's pin is the commit docs.yml names (amends 1007) | Accepted |
+| [1018](1018-the-packages-are-trim-and-native-aot-compatible-and-ci-proves-it.md) | The packages are trim and Native AOT compatible, and CI proves it | Accepted |
