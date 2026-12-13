@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NCode.PropertyBag.Tests/NCode.PropertyBag.Tests.csproj" />
+    <Project Path="tests/NCode.PropertyBag.AotSmoke/NCode.PropertyBag.AotSmoke.csproj" />
     <Project Path="tests/NCode.PropertyBag.Site.Tests/NCode.PropertyBag.Site.Tests.csproj" />
   </Folder>
 </Solution>
