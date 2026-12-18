@@ -14,7 +14,8 @@
   and
   [ADR-0919](docs/decisions/project-template/0919-a-default-branch-check-that-cant-run-stops-the-line.md)
   describe the default-branch check
-  ([project-template#1540](https://github.com/NCodeGroup/project-template/issues/1540)).
+  ([project-template#1540](https://github.com/NCodeGroup/project-template/issues/1540)); the update changes no
+  behavior of the library.
 - Each package's release notes link `CHANGELOG.md` and the `changelog.d` entries no release section holds yet, each
   only where it exists, instead of `CHANGELOG.md` alone
   ([project-template#1454](https://github.com/NCodeGroup/project-template/issues/1454)).
