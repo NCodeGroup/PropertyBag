@@ -6,6 +6,43 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-18
+
+### Changed
+
+- Package validation compares each package with the published 2.2.0 package.
+- Updated the project from project-template v0.208.0 to v0.212.0, whose Definition of Done, `./build/dod.ps1`, which
+  the gate runs, checks a library's README layout in a `README` stage, as CI does
+  ([project-template#1238](https://github.com/NCodeGroup/project-template/issues/1238)), and takes `-SkipCoverage`
+  ([project-template#1230](https://github.com/NCodeGroup/project-template/issues/1230)), whose
+  `.template/Test-NestedCalls.ps1` names each call nested in another call's arguments in C# files
+  ([project-template#1353](https://github.com/NCodeGroup/project-template/issues/1353)), whose
+  `.template/Get-PlanState.ps1 -ProtectedPathsList` prints the protected paths a branch changes
+  ([project-template#1182](https://github.com/NCodeGroup/project-template/issues/1182)), and whose Best Practices
+  command suggests `FsCheck.Xunit.v3` for property tests on xUnit v3
+  ([project-template ADR-0911](docs/decisions/project-template/0911-property-tests-use-the-fscheck-package-for-the-projects-xunit-version.md));
+  `CONTRIBUTING.md` names the README stage, the decision records keep each number of a record amended more than once,
+  and the update changes no behavior of the library.
+- Updated the project from project-template v0.212.0 to v0.213.1, whose issues open with a `Waits on` callout when
+  their work waits on an event no issue tracks
+  ([project-template ADR-0914](docs/decisions/project-template/0914-an-issue-that-waits-on-an-event-no-issue-tracks-opens-with-a-waits-on-callout.md)),
+  whose rendered CI runs no separate README layout check, since `./build/dod.ps1` runs it
+  ([project-template#1506](https://github.com/NCodeGroup/project-template/issues/1506)), whose
+  `./build/Update-PublicApi.ps1` records an experimental API's entries
+  ([project-template#1453](https://github.com/NCodeGroup/project-template/issues/1453),
+  [project-template#1457](https://github.com/NCodeGroup/project-template/issues/1457)), whose planning, shipping and
+  review commands follow its changes, and whose decision records
+  [ADR-0917](docs/decisions/project-template/0917-the-default-branch-check-reads-workflow-triggers-without-a-package.md),
+  [ADR-0918](docs/decisions/project-template/0918-the-default-branch-check-prints-its-state-and-one-line-per-finding.md)
+  and
+  [ADR-0919](docs/decisions/project-template/0919-a-default-branch-check-that-cant-run-stops-the-line.md)
+  describe the default-branch check
+  ([project-template#1540](https://github.com/NCodeGroup/project-template/issues/1540)); the update changes no
+  behavior of the library.
+- Each package's release notes link `CHANGELOG.md` and the `changelog.d` entries no release section holds yet, each
+  only where it exists, instead of `CHANGELOG.md` alone
+  ([project-template#1454](https://github.com/NCodeGroup/project-template/issues/1454)).
+
 ## [2.2.0] - 2026-12-13
 
 ### Added
@@ -236,7 +273,8 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - `NCode.PropertyBag`: `DefaultPropertyBag`, with lazy storage, scoped values and cloning, `DefaultPropertyBagScope`, the factories `IPropertyBagFactory`, `DefaultPropertyBagFactory` and `PropertyBagFactory`, and `AddPropertyBag()` for `Microsoft.Extensions.DependencyInjection`.
 - Both packages target .NET 10.0.
 
-[unreleased]: https://github.com/NCodeGroup/PropertyBag/compare/v2.2.0...HEAD
+[unreleased]: https://github.com/NCodeGroup/PropertyBag/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/NCodeGroup/PropertyBag/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.3...v2.2.0
 [2.1.3]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/NCodeGroup/PropertyBag/compare/v2.1.1...v2.1.2

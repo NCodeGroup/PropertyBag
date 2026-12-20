@@ -43,7 +43,8 @@ This amends ADR-1010's decisions 1 and 2.
 
 ## References
 
-- [ADR-1010](1010-package-builds-are-reproducible-and-ci-compares-rebuilds-entry-by-entry.md)
+- [ADR-1010](1010-package-builds-are-reproducible-and-ci-compares-rebuilds-entry-by-entry.md):
+  Package builds are reproducible, and CI compares rebuilds entry by entry
 - [project-template ADR-0154](project-template/0154-a-library-build-takes-nothing-from-the-clock-and-ci-builds-it-twice.md)
 - [NCodeGroup/project-template#454](https://github.com/NCodeGroup/project-template/issues/454)
 - `.github/workflows/ci.yml`, `.github/workflows/reproducible-build.yml`, `.template/Test-ReproducibleBuild.ps1`

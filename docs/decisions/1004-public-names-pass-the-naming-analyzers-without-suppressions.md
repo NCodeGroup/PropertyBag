@@ -52,5 +52,6 @@ a `SuppressMessage` attribute on each until the next major version. Version 2.0 
 
 - `src/NCode.PropertyBag.Abstractions/IPropertyBag.cs`, `src/NCode.PropertyBag.Abstractions/PropertyBagExtensions.cs`,
   `src/NCode.PropertyBag/PropertyBagDictionary.cs`
-- [ADR-1001](1001-public-names-that-trip-naming-analyzers-keep-their-suppressions-until-the-next-major-version.md)
+- [ADR-1001](1001-public-names-that-trip-naming-analyzers-keep-their-suppressions-until-the-next-major-version.md):
+  Public names that trip naming analyzers keep their suppressions until the next major version
 - `.github/instructions/csharp.instructions.md`: one receiver type per static class

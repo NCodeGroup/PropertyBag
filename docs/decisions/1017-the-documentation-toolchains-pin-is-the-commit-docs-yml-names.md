@@ -36,7 +36,9 @@ names it.**
 
 ## References
 
-- [ADR-1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md)
-- [ADR-1016](1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md)
+- [ADR-1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md):
+  NCodeGroup/docs releases are taken without a cooldown during the build-out
+- [ADR-1016](1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md):
+  The documentation site is laid out on the toolchain's library master page
 - `.github/workflows/docs.yml`
 - [#106](https://github.com/NCodeGroup/PropertyBag/issues/106)
