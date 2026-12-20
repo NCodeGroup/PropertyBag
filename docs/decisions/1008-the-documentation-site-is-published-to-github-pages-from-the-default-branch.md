@@ -52,8 +52,10 @@ has no generated API reference.**
 
 ## References
 
-- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)
-- [ADR-1009](1009-the-documentation-site-is-served-at-propertybag-ncode-io.md)
+- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md):
+  The documentation site is narrative guides, built by a shared toolchain outside this repository
+- [ADR-1009](1009-the-documentation-site-is-served-at-propertybag-ncode-io.md):
+  The documentation site is served at propertybag.ncode.io
 - `.github/workflows/docs.yml`, `docs/site/site.config.json`
 - [NCodeGroup/docs](https://github.com/NCodeGroup/docs): its `README.md`, sections Workflow and One-time setup
 - [#37](https://github.com/NCodeGroup/PropertyBag/issues/37)

@@ -40,5 +40,6 @@ type.**
 ## References
 
 - `src/NCode.PropertyBag.Abstractions/PropertyBagExtensions.cs`
-- [ADR-1004](1004-public-names-pass-the-naming-analyzers-without-suppressions.md)
+- [ADR-1004](1004-public-names-pass-the-naming-analyzers-without-suppressions.md):
+  Public names pass the naming analyzers without suppressions
 - project-template [ADR-0132](project-template/0132-implementation-packages-depend-only-on-abstractions.md)

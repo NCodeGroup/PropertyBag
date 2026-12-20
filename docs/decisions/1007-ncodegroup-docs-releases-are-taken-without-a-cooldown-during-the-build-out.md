@@ -71,7 +71,8 @@ sites built with them are built out. The pin is v0.15.2.
 
 - [Project-template ADR-0009](project-template/0009-new-dependency-versions-wait-a-cooldown.md)
 - [Project-template ADR-0006](project-template/0006-a-person-merges-every-pull-request.md)
-- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)
+- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md):
+  The documentation site is narrative guides, built by a shared toolchain outside this repository
 - `.github/workflows/docs.yml`, `.github/dependabot.yml`
 - [NCodeGroup/docs releases](https://github.com/NCodeGroup/docs/releases)
 - [#37](https://github.com/NCodeGroup/PropertyBag/issues/37)
