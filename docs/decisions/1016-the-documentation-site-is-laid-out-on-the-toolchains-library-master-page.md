@@ -44,6 +44,7 @@ repository.**
 ## References
 
 - [#106](https://github.com/NCodeGroup/PropertyBag/issues/106)
-- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)
+- [ADR-1005](1005-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md):
+  The documentation site is narrative guides, built by a shared toolchain outside this repository
 - NCodeGroup/docs `CONTRACT.md` sections 2, 3, 7 and 9 at v0.23.0
 - `docs/site/`, `build/site.mjs`, `build/Test-Site.ps1`

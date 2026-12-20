@@ -50,5 +50,6 @@ version 10 for `net10.0`.**
 
 - `Directory.Packages.props`
 - `.github/dependabot.yml`, the `nuget` entry's `ignore` rule
-- [ADR-1002](1002-the-packages-target-only-supported-lts-dotnet-versions.md)
+- [ADR-1002](1002-the-packages-target-only-supported-lts-dotnet-versions.md):
+  The packages target only supported LTS .NET versions
 - [#70](https://github.com/NCodeGroup/PropertyBag/issues/70)

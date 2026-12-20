@@ -43,7 +43,8 @@ This amends ADR-1007's decision 3 for that one release.
 
 ## References
 
-- [ADR-1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md)
+- [ADR-1007](1007-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md):
+  NCodeGroup/docs releases are taken without a cooldown during the build-out
 - [project-template ADR-0009](project-template/0009-new-dependency-versions-wait-a-cooldown.md)
 - [project-template ADR-0036](project-template/0036-a-required-approval-is-met-by-ncode-reviews-approver-app.md)
 - `.github/workflows/code-review.yml`
