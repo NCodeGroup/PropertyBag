@@ -24,15 +24,15 @@
         "guides/store-and-read-values",
         "guides/scope-a-value",
         "guides/infer-key-names",
-        "guides/share-a-bag",
-        "guides/layer-bags",
+        { "slug": "guides/share-a-bag", "label": "Share and clone a bag" },
+        { "slug": "guides/layer-bags", "label": "Layer child bags" },
         "guides/share-across-threads",
-        "guides/dependency-injection"
+        { "slug": "guides/dependency-injection", "label": "Dependency injection" }
       ]
     },
     {
       "label": "Concepts",
-      "items": ["concepts/key-identity", "concepts/how-the-default-bag-works"]
+      "items": ["concepts/key-identity", { "slug": "concepts/how-the-default-bag-works", "label": "The default bag" }]
     },
     { "label": "Reference", "items": ["reference/api-map"] }
   ],
