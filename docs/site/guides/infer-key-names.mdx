@@ -7,7 +7,7 @@ import { Pitfalls } from '@ncodegroup/docs/components';
 
 `PropertyBagExtensions` and `ReadOnlyPropertyBagExtensions` let you skip the key declaration. `SetValue<T>(value)` extends `IPropertyBag` and `TryGetValue<T>(out value)` extends `IReadOnlyPropertyBag`. Each builds `new PropertyBagKey<T>(name)`, where `name` is the text of the argument expression the compiler read through `CallerArgumentExpression`, and `T` is the type of the variable. This page shows how to store and read a value that way, how an expression or an explicit name changes the key, and what to watch for.
 
-The extension members are C# 14 extension blocks, which earlier C# versions call as ordinary extension methods ([API map](/reference/api-map/)).
+The extension members are C# 14 extension blocks, which earlier C# versions call as ordinary extension methods ([API reference](/reference/api/)).
 
 ## Store under the variable's name
 

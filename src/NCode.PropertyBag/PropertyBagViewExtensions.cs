@@ -10,6 +10,7 @@ namespace NCode.PropertyBag;
 /// </summary>
 /// <seealso cref="LayeredPropertyBag"/>
 /// <seealso cref="ReadOnlyPropertyBag"/>
+/// <seealso href="/guides/share-a-bag/"/>
 [PublicAPI]
 public static class PropertyBagViewExtensions
 {

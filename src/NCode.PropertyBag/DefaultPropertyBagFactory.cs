@@ -32,6 +32,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IPropertyBagFactory"/>
 /// <seealso cref="PropertyBagDictionary"/>
 /// <seealso cref="PropertyBagFactory"/>
+/// <seealso href="/guides/dependency-injection/"/>
 [PublicAPI]
 public sealed class DefaultPropertyBagFactory : IPropertyBagFactory
 {

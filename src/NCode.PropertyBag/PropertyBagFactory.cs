@@ -40,6 +40,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="DefaultPropertyBagFactory"/>
 /// <seealso cref="PropertyBagFactory"/>
 /// <seealso cref="IPropertyBag"/>
+/// <seealso href="/guides/dependency-injection/"/>
 [PublicAPI]
 public interface IPropertyBagFactory
 {
@@ -82,6 +83,7 @@ public interface IPropertyBagFactory
 /// <seealso cref="IPropertyBagFactory"/>
 /// <seealso cref="DefaultPropertyBagFactory"/>
 /// <seealso cref="IPropertyBag"/>
+/// <seealso href="/guides/dependency-injection/"/>
 [PublicAPI]
 public static class PropertyBagFactory
 {

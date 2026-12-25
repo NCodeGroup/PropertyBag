@@ -21,6 +21,7 @@ namespace NCode.PropertyBag;
 /// </para>
 /// </remarks>
 /// <seealso cref="IReadOnlyPropertyBag"/>
+/// <seealso href="/guides/share-a-bag/"/>
 [PublicAPI]
 public sealed class ReadOnlyPropertyBag(IReadOnlyPropertyBag propertyBag) : IReadOnlyPropertyBag
 {

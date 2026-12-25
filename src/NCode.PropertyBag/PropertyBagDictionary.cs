@@ -38,6 +38,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IPropertyBag"/>
 /// <seealso cref="IReadOnlyPropertyBag"/>
 /// <seealso cref="DefaultPropertyBagFactory"/>
+/// <seealso href="/concepts/how-the-default-bag-works/"/>
 public sealed class PropertyBagDictionary
     : IPropertyBag,
         IScopeRestorer,
