@@ -12,6 +12,12 @@
   "site": {
     "url": "https://propertybag.ncode.io"
   },
+  "apiReference": {
+    "projects": [
+      "src/NCode.PropertyBag.Abstractions/NCode.PropertyBag.Abstractions.csproj",
+      "src/NCode.PropertyBag/NCode.PropertyBag.csproj"
+    ]
+  },
   "sidebar": [
     {
       "label": "Start",
@@ -34,7 +40,7 @@
       "label": "Concepts",
       "items": ["concepts/key-identity", { "slug": "concepts/how-the-default-bag-works", "label": "The default bag" }]
     },
-    { "label": "Reference", "items": ["reference/api-map"] }
+    { "label": "Reference", "items": [] }
   ],
   "social": [
     { "label": "GitHub", "href": "https://github.com/NCodeGroup/PropertyBag" },

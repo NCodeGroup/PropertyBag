@@ -52,7 +52,7 @@ jobs:
         run: ./build/Test-DotnetSupport.ps1
       - name: Check the decision index
         run: ./.template/Test-AdrIndex.ps1
-      # The gate checks the sample keys, that the READMEs' samples match the tests (ADR-1003), the API map and the site
+      # The gate checks the sample keys, that the READMEs' samples match the tests (ADR-1003) and the site
       # launcher (ADR-1006, ADR-1016), then runs the Definition of Done, which checks the formatting with CSharpier
       # (ADR-0148 in docs/decisions/project-template/), builds, tests and, for a library, packs and validates the
       # package.

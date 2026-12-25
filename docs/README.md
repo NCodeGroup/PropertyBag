@@ -29,8 +29,10 @@ offers. Every document in `docs/` has a line here.
   branch to <https://propertybag.ncode.io/>
   ([ADR-1008](decisions/1008-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md),
   [ADR-1009](decisions/1009-the-documentation-site-is-served-at-propertybag-ncode-io.md)).
-  `build/Assert-ApiMap.ps1` checks the API map's data against both `PublicAPI.Shipped.txt` files, and the toolchain's
-  `ApiMap` draws it. `build/site.mjs`, the toolchain's launcher copied byte for byte
+  The toolchain generates the API reference from both packages' projects and XML documentation
+  (`apiReference` in `docs/site/site.config.json`), so the site has no API map
+  ([ADR-1044](https://github.com/NCodeGroup/docs/blob/main/docs/decisions/1044-a-site-shows-its-api-reference-or-its-api-map-never-both-and-site-new-writes-the-reference-into-a-librarys-site.md)).
+  `build/site.mjs`, the toolchain's launcher copied byte for byte
   ([ADR-1016](decisions/1016-the-documentation-site-is-laid-out-on-the-toolchains-library-master-page.md)), builds,
   layout-checks and serves the site locally, with the toolchain cloned beside the main checkout;
   `build/Test-Site.ps1` tests it offline, and the gate runs that test.
