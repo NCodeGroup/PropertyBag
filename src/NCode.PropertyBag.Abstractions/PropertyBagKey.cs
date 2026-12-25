@@ -20,12 +20,12 @@ namespace NCode.PropertyBag;
 /// <para>
 /// Two keys are considered equal if they have the same <see cref="Type"/> and <see cref="Name"/>.
 /// </para>
+/// <para>
+/// The constructor initializes a new instance of the <see cref="PropertyBagKey"/> struct with the specified type and name.
+/// </para>
 /// </remarks>
 /// <seealso cref="PropertyBagKey{T}"/>
 /// <seealso cref="IPropertyBag"/>
-/// <remarks>
-/// Initializes a new instance of the <see cref="PropertyBagKey"/> struct with the specified type and name.
-/// </remarks>
 /// <param name="type">The <see cref="System.Type"/> of the value associated with this key.</param>
 /// <param name="name">The unique name that identifies this key within the specified type.</param>
 /// <example>
@@ -33,6 +33,7 @@ namespace NCode.PropertyBag;
 /// var key = new PropertyBagKey(typeof(string), "UserName");
 /// </code>
 /// </example>
+/// <seealso href="/guides/define-keys/"/>
 [PublicAPI]
 public readonly struct PropertyBagKey(Type type, string name) : IEquatable<PropertyBagKey>
 {
@@ -110,6 +111,9 @@ public readonly struct PropertyBagKey(Type type, string name) : IEquatable<Prope
 /// This struct can be implicitly converted to the non-generic <see cref="PropertyBagKey"/>
 /// for use with type-erased operations.
 /// </para>
+/// <para>
+/// The constructor initializes a new instance of the <see cref="PropertyBagKey{T}"/> struct with the specified name.
+/// </para>
 /// </remarks>
 /// <example>
 /// <code>
@@ -129,9 +133,6 @@ public readonly struct PropertyBagKey(Type type, string name) : IEquatable<Prope
 /// </example>
 /// <seealso cref="PropertyBagKey"/>
 /// <seealso cref="IPropertyBag"/>
-/// <remarks>
-/// Initializes a new instance of the <see cref="PropertyBagKey{T}"/> struct with the specified name.
-/// </remarks>
 /// <param name="name">The unique name that identifies this key within the type <typeparamref name="T"/>.</param>
 /// <example>
 /// <code>
@@ -139,6 +140,7 @@ public readonly struct PropertyBagKey(Type type, string name) : IEquatable<Prope
 /// var timeoutKey = new PropertyBagKey&lt;TimeSpan&gt;("Timeout");
 /// </code>
 /// </example>
+/// <seealso href="/guides/define-keys/"/>
 [PublicAPI]
 public readonly struct PropertyBagKey<T>(string name) : IEquatable<PropertyBagKey<T>>
 {

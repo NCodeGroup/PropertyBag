@@ -46,6 +46,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IPropertyBagScope"/>
 /// <seealso cref="IPropertyBag.Scope{T}"/>
 /// <seealso cref="PropertyBagDictionary"/>
+/// <seealso href="/guides/scope-a-value/"/>
 public sealed class DefaultPropertyBagScope(IPropertyBag propertyBag, PropertyBagKey key)
     : IPropertyBagScope
 {

@@ -14,6 +14,7 @@ namespace NCode.PropertyBag;
 /// Every helper reads through <see cref="IReadOnlyPropertyBag.TryGetValue{T}"/>, so a stored <c>null</c>
 /// counts as a value that is present.
 /// </remarks>
+/// <seealso href="/guides/infer-key-names/"/>
 [PublicAPI]
 public static class ReadOnlyPropertyBagExtensions
 {

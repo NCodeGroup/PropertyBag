@@ -39,6 +39,7 @@ namespace NCode.PropertyBag;
 /// </example>
 /// <seealso cref="IPropertyBagFactory"/>
 /// <seealso cref="DefaultPropertyBagFactory"/>
+/// <seealso href="/guides/dependency-injection/"/>
 [PublicAPI]
 public static class DefaultRegistration
 {

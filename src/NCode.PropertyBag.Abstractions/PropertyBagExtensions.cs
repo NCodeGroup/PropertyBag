@@ -33,6 +33,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IPropertyBag"/>
 /// <seealso cref="ReadOnlyPropertyBagExtensions"/>
 /// <seealso cref="PropertyBagKey{T}"/>
+/// <seealso href="/guides/infer-key-names/"/>
 [PublicAPI]
 public static class PropertyBagExtensions
 {

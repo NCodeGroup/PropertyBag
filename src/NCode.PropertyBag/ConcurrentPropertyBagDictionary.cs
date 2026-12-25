@@ -47,6 +47,7 @@ namespace NCode.PropertyBag;
 /// </example>
 /// <seealso cref="IPropertyBag"/>
 /// <seealso cref="PropertyBagDictionary"/>
+/// <seealso href="/guides/share-across-threads/"/>
 [PublicAPI]
 public sealed class ConcurrentPropertyBagDictionary
     : IPropertyBag,

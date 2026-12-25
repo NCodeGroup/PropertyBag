@@ -44,6 +44,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IPropertyBag"/>
 /// <seealso cref="IPropertyBag.Scope{T}"/>
 /// <seealso cref="PropertyBagKey"/>
+/// <seealso href="/guides/scope-a-value/"/>
 [PublicAPI]
 public interface IPropertyBagScope : IDisposable
 {

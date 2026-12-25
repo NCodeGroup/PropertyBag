@@ -32,6 +32,7 @@ namespace NCode.PropertyBag;
 /// <seealso cref="IReadOnlyPropertyBag"/>
 /// <seealso cref="IPropertyBagScope"/>
 /// <seealso cref="PropertyBagKey{T}"/>
+/// <seealso href="/guides/store-and-read-values/"/>
 [PublicAPI]
 public interface IPropertyBag : IReadOnlyPropertyBag
 {

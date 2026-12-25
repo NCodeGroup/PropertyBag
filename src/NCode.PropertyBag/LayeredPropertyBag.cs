@@ -40,6 +40,7 @@ namespace NCode.PropertyBag;
 /// </example>
 /// <seealso cref="IPropertyBag"/>
 /// <seealso cref="IReadOnlyPropertyBag"/>
+/// <seealso href="/guides/layer-bags/"/>
 [PublicAPI]
 public sealed class LayeredPropertyBag(IReadOnlyPropertyBag parent)
     : IPropertyBag,
