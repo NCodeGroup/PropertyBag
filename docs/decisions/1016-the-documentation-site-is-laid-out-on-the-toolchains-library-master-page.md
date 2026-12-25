@@ -4,6 +4,7 @@
 - **Date:** 2026-12-07
 - **Deciders:** NCode.PropertyBag maintainers
 - **Amends:** 1005
+- **Amended by:** 1019
 
 ## Context
 

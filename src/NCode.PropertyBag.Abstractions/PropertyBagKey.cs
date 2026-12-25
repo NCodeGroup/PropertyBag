@@ -21,7 +21,8 @@ namespace NCode.PropertyBag;
 /// Two keys are considered equal if they have the same <see cref="Type"/> and <see cref="Name"/>.
 /// </para>
 /// <para>
-/// The constructor initializes a new instance of the <see cref="PropertyBagKey"/> struct with the specified type and name.
+/// The constructor initializes a new instance of the <see cref="PropertyBagKey"/> struct with the specified type
+/// and name.
 /// </para>
 /// </remarks>
 /// <seealso cref="PropertyBagKey{T}"/>
