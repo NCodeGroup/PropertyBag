@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
-    <PackageVersion Include="FsCheck.Xunit" Version="3.6.0" />
+    <PackageVersion Include="FsCheck.Xunit" Version="3.6.1" />
     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
     <!-- The packages target net10.0, so their Microsoft.Extensions dependencies stay on the 10.0 band (ADR-1015). -->
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
